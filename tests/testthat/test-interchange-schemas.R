@@ -781,3 +781,66 @@ test_that("verdict-1.11 refuses an unknown criterion mode", {
   expect_false(isTRUE(xml2::xml_validate(doc,
     xml2::read_xml(file.path(repo_root, "schema", "verdict-1.11.xsd")))))
 })
+
+test_that("every schema that lists the delivery causes lists the same ones", {
+  # The vocabulary is written out in each schema; nothing but this test
+  # holds the copies together. A cause added in one place and not the
+  # others fails the build.
+  causes <- lapply(
+    c("mavai-baseline-1", "mavai-explore-1", "mavai-optimize-1"),
+    function(name) {
+      schema <- jsonlite::fromJSON(
+        file.path(repo_root, "schema", paste0(name, ".schema.json")),
+        simplifyVector = FALSE
+      )
+      unlist(schema[["$defs"]][["deliveryCause"]][["enum"]])
+    }
+  )
+  expect_true(length(causes[[1]]) > 0L)
+  expect_identical(causes[[2]], causes[[1]])
+  expect_identical(causes[[3]], causes[[1]])
+  expect_true("rate-limited" %in% causes[[1]])
+})
+
+test_that("a token row states a split or an unsplit total, and a known kind", {
+  validator <- jsonvalidate::json_validator(
+    file.path(repo_root, "schema", "mavai-baseline-1.schema.json"),
+    engine = "ajv"
+  )
+  read <- function() yaml::read_yaml(
+    file.path(repo_root, "inst", "interchange", "baseline-judged.yaml"),
+    handlers = list(seq = function(x) as.list(x))
+  )
+  as_json <- function(doc) jsonlite::toJSON(doc, auto_unbox = TRUE, digits = NA)
+  expect_true(validator(as_json(read())))
+
+  doc <- read()
+  doc$cost$tokens[[1]]$input <- NULL
+  doc$cost$tokens[[1]]$output <- NULL
+  expect_false(validator(as_json(doc)))
+
+  doc <- read()
+  doc$cost$tokens[[2]]$kind <- "guardrail"
+  expect_false(validator(as_json(doc)))
+})
+
+test_that("a judged baseline's undecided count is broken down by the two causes only", {
+  validator <- jsonvalidate::json_validator(
+    file.path(repo_root, "schema", "mavai-baseline-1.schema.json"),
+    engine = "ajv"
+  )
+  doc <- yaml::read_yaml(
+    file.path(repo_root, "inst", "interchange", "baseline-judged.yaml"),
+    handlers = list(seq = function(x) as.list(x))
+  )
+  safe <- doc$criteria$safe
+  expect_identical(
+    safe$undecidedByCause[["cannot-judge"]] + safe$undecidedByCause[["judge-undelivered"]],
+    safe$undecided
+  )
+  failed <- sum(vapply(safe$failureDistribution, function(e) e$count, 1L))
+  expect_identical(failed, safe$trials - safe$successes - safe$undecided)
+
+  doc$criteria$safe$undecidedByCause[["judge-asleep"]] <- 1L
+  expect_false(validator(jsonlite::toJSON(doc, auto_unbox = TRUE, digits = NA)))
+})

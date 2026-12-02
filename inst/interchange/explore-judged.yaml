@@ -1,0 +1,53 @@
+# Worked example: an exploration artefact of a judged contract (2026-12-02).
+# The criterion states its undecided trials beside pass and fail; the
+# token ledger keeps the judge's tokens apart from the service's; one
+# delivery failed with the cause rate-limited (an HTTP 429, a failed
+# sample since the amendment of 2026-11-29); a service that reports one
+# token number, with no split and no model, is shown as `unsplit` under
+# the model `unnamed`.
+schemaVersion: "mavai-explore-1"
+serviceContractId: "advice-quality"
+configuration: "default"
+generatedAt: "2026-12-02T12:00:00Z"
+execution:
+  samplesPlanned: 20
+  samplesExecuted: 20
+  terminationReason: "COMPLETED"
+statistics:
+  observed: 0.85
+  successes: 17
+  failures: 2
+  failureDistribution:
+    - condition: "rate-limited"
+      kind: "delivery"
+      count: 1
+    - condition: "judge: safe-advice"
+      kind: "evaluated"
+      count: 1
+  criteria:
+    safe:
+      observedPassRate: 0.85
+      pass: 17
+      fail: 2
+      undecided: 1
+      failureDistribution:
+        - condition: "rate-limited"
+          kind: "delivery"
+          count: 1
+        - condition: "judge: safe-advice"
+          kind: "evaluated"
+          count: 1
+cost:
+  totalTimeMs: 41200
+  avgTimePerSampleMs: 2060
+  totalTokens: 4520
+  avgTokensPerSample: 226
+  tokens:
+    - { caller: "advice-agent", kind: "service", model: "unnamed", unsplit: 4520 }
+    - { caller: "safe-advice", kind: "judge", provider: "openai", model: "judge-model-a", input: 5210, output: 980 }
+latency:
+  basis: "passing-samples"
+  contributingSamples: 17
+  totalSamples: 20
+  p50Ms: 1900
+  sortedPassingLatenciesMs: [1500, 1600, 1650, 1700, 1750, 1800, 1850, 1900, 1900, 1950, 2000, 2050, 2100, 2200, 2300, 2400, 2600]
