@@ -5,7 +5,40 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
-## [0.16.3] — unreleased
+## [0.17.0] — unreleased
+
+**Judged criteria, and four additions for every service.** The format amendments of 2026-12-02 let a contract state a property that comparison cannot decide and hand the decision to a judge: a language model declared as a service and used as an instrument. A minor release, by the owner's ruling: each change is an in-place addition and nothing published changes meaning, but together they are a feature release. One behaviour changes for existing users of the frameworks that adopt it: an HTTP 429 becomes a failed sample, where it used to abort the run.
+
+Formats (`formats-v0.17.0.zip`):
+
+- `mavai-contract-1.schema.json`: the postcondition form `judge:` (a criterion's form, a `postconditions:` entry, a per-input `expected:` entry) and its operand `rubric:`, allowed only under an input and only beside `judge:`.
+- `mavai-services-1.schema.json`: the built-in type `language-model-judge` (the `language-model` keys minus `response-schema`; `system-prompt` gains the `{stock: judge/<name>@<version>}` form; `on-exhausted: fail` is refused on its budget), and the reader-level key `retry` (`attempts`, `delay-ms`) on both language-model types.
+- Corpus, valid: `contract-judge-criterion`, `contract-judge-postconditions`, `contract-judge-per-input-rubric`, `contract-judge-under-test`, `services-judges`, `services-judge-name-mismatch`, `services-retry`, `services-response-schema-without-allowance`. Invalid: 22 cases over 19 new categories, 12 structural and 7 semantic.
+- **The manifest gains an optional `services:` key on a contract entry**: the services file under `valid/` the contract is loaded with. A judged contract resolves its `judge:` names against a services file, so its outcome holds against that file. Entries without the key are loaded as before.
+- Every earlier corpus file validates unchanged.
+
+Judgements (new asset `judgements-v0.17.0.zip`, `inst/judgements/`):
+
+- `mavai-judgement-1.schema.json`: a judge's answer, `reasoning` then a `verdict` of `pass`, `fail` or `cannot-judge`.
+- `request/fixed-text-1.txt` and `request/golden-requests-1.json`: the judge request's layout, version 1, and eight golden requests stating what binds a reader.
+- `stock.yaml` and `stock/`: the stock instructions `judge/equivalent@1` (requires a rubric), `judge/answers-the-question@1` and `judge/refused@1` (take none). **They have not been run against a real model and carry no claim of accuracy**; the README says so.
+
+Interchange (`interchange-v0.17.0.zip`):
+
+- New `schema/verdict-1.12.xsd`, additive over 1.11: on `<criterion>` the optional `undecided` and `cause`, and one `<judge>` child per judge; `<tokens>` rows in `<cost>`; `<retry>` in `<execution>`; `budget-owner` on `<termination>`; the termination reason `JUDGE_DEFECT`. Seven worked examples. Every 1.11 record is a 1.12 record.
+- `mavai-baseline-1`, `mavai-explore-1` and `mavai-optimize-1` are extended in place, with no new version: `rate-limited` among the delivery causes; `cost.tokens`; `execution.budgetOwner`; a judged criterion's `undecided` count, in the baseline with `undecidedByCause`. Worked examples `baseline-judged`, `explore-judged`, `optimize-judged`. Every earlier example validates unchanged.
+- A test fails the build if the three schemas' delivery-cause lists differ.
+
+Cases (`cases-v0.17.0.zip`):
+
+- New informational suite `judged_criterion_verdict`, 26 cases: the both-ways rule under `compliance/exact-binomial`, `regression/fisher` and the observational rule; a trial's result from its checks in declared order; a judge as a covariate in matching. No decision rule is new and no rule's version changes: the published rules are evaluated on two counts. No other suite changes.
+- `R/judged_criterion_verdict.R`: `judged_criterion_verdict`, `judged_trial_result`, `judged_identity_match`.
+
+Documentation:
+
+- `docs/DISTRIBUTIONAL-CONTRACTS.md` 0.9.4: the judge as an instrument, distinguished from a guardrail and held to contracts of its own (§9.1); the caution on labelled exchanges and repetition (§9.2).
+
+## [0.16.3] — 2026-11-15
 
 **Additive: the verdict record states a criterion's mode.** A zero-failures criterion is observational (Statistical Companion §1.4.5): PASS iff no trial failed, with no rate, threshold or decision rule. No verdict schema could say so, so an emitter could present one as an inferential row at threshold 1, the conversion §1.4.5 forbids. The verdict XML specification (amendment 2026-11-15) adds the mode. No case suite changes.
 

@@ -50,6 +50,8 @@ TIER_RATIONALE <- paste0(
   "published and optional: ",
   "a framework that implements the feature must consume the suite. ",
   "criterion_verdict_inferential, criterion_verdict_observational, composite_verdict, ",
+  "judged_criterion_verdict (the ruled rules applied to two counts where a judge leaves trials ",
+  "undecided; no rule is new), ",
   "baseline_object and multi_criteria_scenario_consult_advice are informational. Withdrawn with ",
   "the 1.4.1 rules: latency_threshold_bootstrap (a comparison of the withdrawn order-statistic ",
   "bound); the 1.4.1 fixtures remain reproducible from the v0.10.13 release assets."
@@ -86,6 +88,7 @@ SUITE_DECISION_RULES <- list(
   verdict = c("compliance/exact-binomial", "regression/fisher", "latency/precedence",
               "latency/compliance-exact-binomial", "compliance/smoke-exact-binomial"),
   criterion_verdict_inferential = c("compliance/exact-binomial", "regression/fisher"),
+  judged_criterion_verdict = c("compliance/exact-binomial", "regression/fisher"),
   multi_criteria_scenario_consult_advice = c("compliance/exact-binomial", "regression/fisher",
                                              "latency/compliance-exact-binomial")
 )
