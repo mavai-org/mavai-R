@@ -844,3 +844,89 @@ test_that("a judged baseline's undecided count is broken down by the two causes 
   doc$criteria$safe$undecidedByCause[["judge-asleep"]] <- 1L
   expect_false(validator(jsonlite::toJSON(doc, auto_unbox = TRUE, digits = NA)))
 })
+
+test_that("the judged 1.12 examples validate against 1.12 and not against 1.11", {
+  skip_if_not_installed("xml2")
+  xsd_11 <- xml2::read_xml(file.path(repo_root, "schema", "verdict-1.11.xsd"))
+  xsd_12 <- xml2::read_xml(file.path(repo_root, "schema", "verdict-1.12.xsd"))
+  examples <- Sys.glob(file.path(repo_root, "inst", "interchange", "verdict-1.12-*.xml"))
+  expect_gte(length(examples), 7L)
+  for (f in examples) {
+    doc <- xml2::read_xml(f)
+    expect_true(xml2::xml_validate(doc, xsd_12), info = basename(f))
+    expect_false(suppressWarnings(xml2::xml_validate(doc, xsd_11)), info = basename(f))
+  }
+})
+
+test_that("a 1.11 record is a 1.12 record", {
+  skip_if_not_installed("xml2")
+  xsd_12 <- xml2::read_xml(file.path(repo_root, "schema", "verdict-1.12.xsd"))
+  for (f in Sys.glob(file.path(repo_root, "inst", "interchange", "verdict-1.11-*.xml"))) {
+    expect_true(xml2::xml_validate(xml2::read_xml(f), xsd_12), info = basename(f))
+  }
+})
+
+test_that("verdict-1.12 refuses an unknown inconclusive cause and an unknown token kind", {
+  skip_if_not_installed("xml2")
+  xsd_12 <- xml2::read_xml(file.path(repo_root, "schema", "verdict-1.12.xsd"))
+  ns <- c(v = "http://mavai.org/verdict/1.0")
+  doc <- xml2::read_xml(file.path(repo_root, "inst", "interchange",
+                                  "verdict-1.12-judged-inconclusive.xml"))
+  xml2::xml_set_attr(xml2::xml_find_first(doc, "//v:criterion", ns), "cause", "judge-was-tired")
+  expect_false(suppressWarnings(xml2::xml_validate(doc, xsd_12)))
+
+  doc <- xml2::read_xml(file.path(repo_root, "inst", "interchange",
+                                  "verdict-1.12-judged-pass.xml"))
+  xml2::xml_set_attr(xml2::xml_find_first(doc, "//v:tokens", ns), "kind", "guardrail")
+  expect_false(suppressWarnings(xml2::xml_validate(doc, xsd_12)))
+})
+
+test_that("the judged 1.12 examples keep their own arithmetic", {
+  # Per judge: its five counts cover every trial of the row. Per row:
+  # total = pass + fail + undecided, and undecided is the judge's
+  # cannot-judge plus undelivered. An INCONCLUSIVE row decided by judge
+  # failures is one whose bar lies between the two counts.
+  skip_if_not_installed("xml2")
+  ns <- c(v = "http://mavai.org/verdict/1.0")
+  int_attr <- function(node, name, default = 0L) {
+    value <- xml2::xml_attr(node, name)
+    if (is.na(value)) default else as.integer(value)
+  }
+  for (f in Sys.glob(file.path(repo_root, "inst", "interchange", "verdict-1.12-*.xml"))) {
+    doc <- xml2::read_xml(f)
+    for (row in xml2::xml_find_all(doc, "//v:criterion[v:judge]", ns)) {
+      pass <- int_attr(row, "pass"); fail <- int_attr(row, "fail")
+      undecided <- int_attr(row, "undecided"); total <- int_attr(row, "total")
+      expect_identical(pass + fail + undecided, total, info = basename(f))
+      judges <- xml2::xml_find_all(row, "v:judge", ns)
+      if (length(judges) == 1L) {
+        j <- judges[[1]]
+        expect_identical(int_attr(j, "passed"), pass, info = basename(f))
+        expect_identical(int_attr(j, "failed"), fail, info = basename(f))
+        expect_identical(int_attr(j, "cannot-judge") + int_attr(j, "undelivered"),
+                         undecided, info = basename(f))
+        by_cause <- sum(vapply(xml2::xml_find_all(j, "v:undelivered", ns),
+                               function(u) int_attr(u, "count"), 1L))
+        if (by_cause > 0L) {
+          expect_identical(by_cause, int_attr(j, "undelivered"), info = basename(f))
+        }
+      }
+      if (identical(xml2::xml_attr(row, "cause"), "decided-by-judge-failures")) {
+        required <- int_attr(row, "required-pass")
+        expect_lt(pass, required)
+        expect_gte(pass + undecided, required)
+        expect_identical(xml2::xml_attr(row, "verdict"), "INCONCLUSIVE")
+      }
+    }
+  }
+})
+
+test_that("a record stopped on a judge defect carries no verdict value", {
+  skip_if_not_installed("xml2")
+  ns <- c(v = "http://mavai.org/verdict/1.0")
+  doc <- xml2::read_xml(file.path(repo_root, "inst", "interchange",
+                                  "verdict-1.12-judge-defect.xml"))
+  expect_identical(xml2::xml_attr(xml2::xml_find_first(doc, "//v:termination", ns), "reason"),
+                   "JUDGE_DEFECT")
+  expect_true(is.na(xml2::xml_attr(xml2::xml_find_first(doc, "/v:verdict-record/v:verdict", ns), "value")))
+})

@@ -86,6 +86,30 @@ states no sizing approach (`verdict-1.11-zero-failures-pass.xml`,
 a compliance criterion).
 Earlier XSD versions are unchanged.
 
+From 1.12 a criterion with a judged postcondition names each judge that
+decided it: a `<judge>` child with the judge's service name, its
+configuration fingerprint, its counts, its undelivered judgements by cause,
+the first error messages of failed judge requests and the reasoning of the
+trials it failed. A row may state `undecided`, the trials on which a judge
+gave no verdict, never counted as failures, and an INCONCLUSIVE row decided
+by them states `cause="decided-by-judge-failures"`. For every service 1.12
+adds the delivery cause `rate-limited`, the token ledger (`<tokens>` rows in
+`<cost>`, whose four attributes keep describing the service under test
+only), `<retry>` in `<execution>`, `budget-owner` on `<termination>` and the
+termination reason `JUDGE_DEFECT`, whose record carries no verdict value.
+The examples: `verdict-1.12-judged-pass.xml`, `-judged-fail.xml`,
+`-judged-inconclusive.xml` (undelivered judgements), `-judged-two-models.xml`
+(the ledger, and a service measured with retry), `-judged-budget.xml` (a
+judge's budget exhausted), `-judge-defect.xml`, and
+`-judged-with-judge-contract.xml` (a judged contract beside the judge's own
+contract, the two carrying one fingerprint).
+
+The baseline, explore and optimize schemas are extended in place for the
+same amendment (`baseline-judged.yaml`, `explore-judged.yaml`,
+`optimize-judged.yaml`): `rate-limited` among the delivery causes,
+`cost.tokens`, `execution.budgetOwner`, and a judged criterion's `undecided`
+count, in the baseline with its breakdown by cause.
+
 **This repository is the publication channel for these artefacts, not their
 authority.** The formats are specified canonically in the mavai family's
 requirements catalog; the JSON Schemas here are the machine-checkable
