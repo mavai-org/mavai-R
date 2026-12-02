@@ -243,6 +243,11 @@
         "is": {
           "type": "boolean",
           "$comment": "Part I, boolean comparison (2026-07-27): boolean identity — the operand is strictly a boolean; the subject must be JSON true/false itself, never its string or numeric projection."
+        },
+        "judge": {
+          "type": "string",
+          "minLength": 1,
+          "$comment": "Part I, judged postconditions (amendment 2026-12-02): the name of a service of type language-model-judge declared in the services file; the judge answers pass, fail or cannot-judge for the subject. That the name is declared and of that type, the stock-instruction rubric statement, and the refusal beside a media input are semantic, manifest-carried."
         }
       },
       "anyOf": [
@@ -262,7 +267,8 @@
         {"required": ["ge"]},
         {"required": ["equals-ci"]},
         {"required": ["is-null"]},
-        {"required": ["is"]}
+        {"required": ["is"]},
+        {"required": ["judge"]}
       ],
       "not": {
         "required": ["threshold", "tolerate"],
@@ -332,7 +338,12 @@
           "minimum": 0,
           "$comment": "Part I, value comparison (2026-07-27): the selection's cardinality — count-equals: 0 holds on an empty selection."
         },
-        "set-of": {"$ref": "#/$defs/setOfOperand"}
+        "set-of": {"$ref": "#/$defs/setOfOperand"},
+        "judge": {
+          "type": "string",
+          "minLength": 1,
+          "$comment": "Part I, judged postconditions (amendment 2026-12-02): the name of a service of type language-model-judge declared in the services file; the judge answers pass, fail or cannot-judge for the subject. That the name is declared and of that type, the stock-instruction rubric statement, and the refusal beside a media input are semantic, manifest-carried."
+        }
       },
       "oneOf": [
         {"required": ["equals"]},
@@ -354,7 +365,8 @@
         {"required": ["equals-set"]},
         {"required": ["contains-set"]},
         {"required": ["count-equals"]},
-        {"required": ["set-of"]}
+        {"required": ["set-of"]},
+        {"required": ["judge"]}
       ],
       "dependentSchemas": {
         "path": {
@@ -376,7 +388,8 @@
             {"required": ["equals-set"]},
             {"required": ["contains-set"]},
             {"required": ["count-equals"]},
-            {"required": ["set-of"]}
+            {"required": ["set-of"]},
+            {"required": ["judge"]}
           ],
           "$comment": "Part I, subject rule (default-view amendment 2026-07-27): path's subject must be a declared view — named by an explicit in:, or resolved by the path-conditional default (the criterion's single parses: view, else the sole declared transform); resolvability is semantic, manifest-carried. Only a string or value-comparison form MAY carry path:."
         },
@@ -424,7 +437,19 @@
         "equals-set": {"$ref": "#/$defs/setOperand"},
         "contains-set": {"$ref": "#/$defs/setOperand"},
         "count-equals": {"type": "integer", "minimum": 0},
-        "set-of": {"$ref": "#/$defs/setOfOperand"}
+        "set-of": {"$ref": "#/$defs/setOfOperand"},
+        "judge": {
+          "type": "string",
+          "minLength": 1,
+          "$comment": "Part I, judged postconditions (amendment 2026-12-02): the name of a service of type language-model-judge declared in the services file; the judge answers pass, fail or cannot-judge for the subject. That the name is declared and of that type, the stock-instruction rubric statement, and the refusal beside a media input are semantic, manifest-carried."
+        },
+        "rubric": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "object", "required": ["file"], "additionalProperties": false, "properties": {"file": {"type": "string", "minLength": 1}}}
+          ],
+          "$comment": "Part I, judged postconditions (amendment 2026-12-02): guidance for the judge that belongs to this input, inline or {file: <path>}; an operand of judge:, allowed only under an input's expected: and only beside judge:. Sent to the judge only, never to the service under test."
+        }
       },
       "oneOf": [
         {"required": ["equals"]},
@@ -445,7 +470,8 @@
         {"required": ["equals-set"]},
         {"required": ["contains-set"]},
         {"required": ["count-equals"]},
-        {"required": ["set-of"]}
+        {"required": ["set-of"]},
+        {"required": ["judge"]}
       ],
       "dependentSchemas": {
         "path": {
@@ -467,14 +493,19 @@
             {"required": ["equals-set"]},
             {"required": ["contains-set"]},
             {"required": ["count-equals"]},
-            {"required": ["set-of"]}
+            {"required": ["set-of"]},
+            {"required": ["judge"]}
           ],
           "$comment": "Default-view amendment 2026-07-27: an explicit in: is no longer structurally required beside path: — the subject may resolve through the path-conditional default; resolvability is semantic, manifest-carried."
         },
         "equals-set": {"$ref": "#/$defs/setFormAddressing"},
         "contains-set": {"$ref": "#/$defs/setFormAddressing"},
         "count-equals": {"$ref": "#/$defs/setFormAddressing"},
-        "set-of": {"$ref": "#/$defs/setFormAddressing"}
+        "set-of": {"$ref": "#/$defs/setFormAddressing"},
+        "rubric": {
+          "required": ["judge"],
+          "$comment": "Part I, judged postconditions (amendment 2026-12-02): rubric: is an operand of judge: and is refused without it."
+        }
       },
       "$comment": "Part I, input-specific postconditions (clarified 2026-07-25): the full form vocabulary except parses: — parseability is a property of the response under a view, not of one input; declare it once as a criterion-level form. optional: marks a per-input check relaxable exactly as a global one (partial credit, 2026-07-27)."
     },
