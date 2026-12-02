@@ -14,6 +14,7 @@ Formats (`formats-v0.17.0.zip`):
 - `mavai-contract-1.schema.json`: the postcondition form `judge:` (a criterion's form, a `postconditions:` entry, a per-input `expected:` entry) and its operand `rubric:`, allowed only under an input and only beside `judge:`.
 - `mavai-services-1.schema.json`: the built-in type `language-model-judge` (the `language-model` keys minus `response-schema`; `system-prompt` gains the `{stock: judge/<name>@<version>}` form; `on-exhausted: fail` is refused on its budget), and the reader-level key `retry` (`attempts`, `delay-ms`) on both language-model types.
 - Corpus, valid: `contract-judge-criterion`, `contract-judge-postconditions`, `contract-judge-per-input-rubric`, `contract-judge-under-test`, `services-judges`, `services-judge-name-mismatch`, `services-retry`, `services-response-schema-without-allowance`. Invalid: 22 cases over 19 new categories, 12 structural and 7 semantic.
+- New `inst/formats/mock/`: `judged.yaml`, the configuration of the family's mock language-model server for every framework's run-time tests of judged criteria, with a README saying what each model is for. It is written to the format `mavai-mock-lm/1` and names that format version, not a release of the server.
 - **The manifest gains an optional `services:` key on a contract entry**: the services file under `valid/` the contract is loaded with. A judged contract resolves its `judge:` names against a services file, so its outcome holds against that file. Entries without the key are loaded as before.
 - Every earlier corpus file validates unchanged.
 
@@ -28,6 +29,7 @@ Interchange (`interchange-v0.17.0.zip`):
 - New `schema/verdict-1.12.xsd`, additive over 1.11: on `<criterion>` the optional `undecided` and `cause`, and one `<judge>` child per judge; `<tokens>` rows in `<cost>`; `<retry>` in `<execution>`; `budget-owner` on `<termination>`; the termination reason `JUDGE_DEFECT`. Seven worked examples. Every 1.11 record is a 1.12 record.
 - `mavai-baseline-1`, `mavai-explore-1` and `mavai-optimize-1` are extended in place, with no new version: `rate-limited` among the delivery causes; `cost.tokens`; `execution.budgetOwner`; a judged criterion's `undecided` count, in the baseline with `undecidedByCause`. Worked examples `baseline-judged`, `explore-judged`, `optimize-judged`. Every earlier example validates unchanged.
 - A test fails the build if the three schemas' delivery-cause lists differ.
+- New `schema/mavai-mock-lm-1.schema.json`: the mock server's configuration format. `scripts/validate_formats.R` validates `inst/formats/mock/*.yaml` against it, with no server involved; the server vendors the schema.
 
 Cases (`cases-v0.17.0.zip`):
 

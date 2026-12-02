@@ -48,7 +48,7 @@ jobs:
       - name: Package interchange schemas with worked examples
         run: |
           cd schema
-          zip "../interchange-${{ steps.version.outputs.tag }}.zip" mavai-explore-1.schema.json mavai-optimize-1.schema.json mavai-baseline-1.schema.json verdict-*.xsd
+          zip "../interchange-${{ steps.version.outputs.tag }}.zip" mavai-explore-1.schema.json mavai-optimize-1.schema.json mavai-baseline-1.schema.json verdict-*.xsd mavai-mock-lm-1.schema.json
           cd ../inst/interchange
           zip -g "../../interchange-${{ steps.version.outputs.tag }}.zip" *.yaml *.xml README.md
 
@@ -63,7 +63,7 @@ jobs:
       - name: Package format schemas with conformance corpus
         run: |
           cd inst/formats
-          zip -r "../../formats-${{ steps.version.outputs.tag }}.zip" README.md manifest.yaml schemas corpus
+          zip -r "../../formats-${{ steps.version.outputs.tag }}.zip" README.md manifest.yaml schemas corpus mock
 
       - name: Package the judge artefacts (judgement schema, request layout, stock instructions)
         run: |
