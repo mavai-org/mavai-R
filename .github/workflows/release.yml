@@ -65,6 +65,11 @@ jobs:
           cd inst/formats
           zip -r "../../formats-${{ steps.version.outputs.tag }}.zip" README.md manifest.yaml schemas corpus
 
+      - name: Package the judge artefacts (judgement schema, request layout, stock instructions)
+        run: |
+          cd inst/judgements
+          zip -r "../../judgements-${{ steps.version.outputs.tag }}.zip" README.md mavai-judgement-1.schema.json stock.yaml stock request
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -72,5 +77,6 @@ jobs:
             cases-${{ steps.version.outputs.tag }}.zip
             interchange-${{ steps.version.outputs.tag }}.zip
             formats-${{ steps.version.outputs.tag }}.zip
+            judgements-${{ steps.version.outputs.tag }}.zip
             certification-${{ steps.version.outputs.tag }}.zip
           generate_release_notes: true
