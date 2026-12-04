@@ -22,6 +22,7 @@ Judgements (new asset `judgements-v0.17.0.zip`, `inst/judgements/`):
 
 - `mavai-judgement-1.schema.json`: a judge's answer, `reasoning` then a `verdict` of `pass`, `fail` or `cannot-judge`.
 - `request/fixed-text-1.txt` and `request/golden-requests-1.json`: the judge request's layout, version 1, and eight golden requests stating what binds a reader.
+- `fingerprints-1.json`: eight conformance cases for a judge's configuration fingerprint (RFC 8785, SHA-256, 12 hexadecimal characters), so that every reader computes one value for one judge.
 - `stock.yaml` and `stock/`: the stock instructions `judge/equivalent@1` (requires a rubric), `judge/answers-the-question@1` and `judge/refused@1` (take none). **They have not been run against a real model and carry no claim of accuracy**; the README says so.
 
 Interchange (`interchange-v0.17.0.zip`):

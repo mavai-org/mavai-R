@@ -65,10 +65,10 @@ jobs:
           cd inst/formats
           zip -r "../../formats-${{ steps.version.outputs.tag }}.zip" README.md manifest.yaml schemas corpus mock
 
-      - name: Package the judge artefacts (judgement schema, request layout, stock instructions)
+      - name: Package the judge artefacts (judgement schema, fingerprint cases, request layout, stock instructions)
         run: |
           cd inst/judgements
-          zip -r "../../judgements-${{ steps.version.outputs.tag }}.zip" README.md mavai-judgement-1.schema.json stock.yaml stock request
+          zip -r "../../judgements-${{ steps.version.outputs.tag }}.zip" README.md mavai-judgement-1.schema.json fingerprints-1.json stock.yaml stock request
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

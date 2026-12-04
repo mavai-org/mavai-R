@@ -9,12 +9,17 @@ Canonical artefacts for the `language-model-judge` service type of `mavai-servic
 | `request/golden-requests-1.json` | Golden requests: for given input, response and rubric, the user message a reader must send. |
 | `stock.yaml` | The stock instructions, each with its file and its statement on the rubric (`required` or `none`). |
 | `stock/*.md` | The stock instructions' texts. A reader ships them byte-identical. |
+| `fingerprints-1.json` | Conformance cases for a judge's configuration fingerprint: a resolved configuration, its canonical text and the fingerprint a reader must compute. |
 
 ## The request
 
 A judge request is the judge's `system-prompt` as the system message, unchanged, then one user message: the fixed text, a blank line, and one JSON object with the keys `input`, `response` and, only when the contract declares one for that input, `rubric`. Every value is a string; a value that is not plain text is given as its JSON text inside the string. The golden requests state what is binding (the fixed text exactly, the keys and their order, the string values, the absence of `rubric`) and what is not (whitespace, the escaping of non-ASCII characters).
 
 The layout's version (1) and the judgement schema's version (1) are part of a judge's configuration fingerprint. A change to the fixed text or to the object's shape is a new layout version.
+
+## The fingerprint
+
+A judge's fingerprint is the first 12 hexadecimal characters of the SHA-256 digest of its content-determining configuration, written as one JSON object by RFC 8785 and encoded as UTF-8. Every reader computes the same value for the same judge, so a verdict's judge can be matched with the judge's own records whichever framework wrote them. `fingerprints-1.json` gives the cases. `retry`, `pacing` and `budget` are never members: they change how many judgements arrive, not what a judgement says.
 
 ## The stock instructions
 

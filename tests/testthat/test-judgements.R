@@ -64,3 +64,38 @@ test_that("every golden request is the fixed text and one object of strings", {
     }
   }
 })
+
+test_that("every fingerprint case is the digest of its canonical text", {
+  skip_if_not_installed("digest")
+  dir <- judgements_dir()
+  path <- file.path(dir, "fingerprints-1.json")
+  cases <- jsonlite::fromJSON(path, simplifyVector = FALSE)[["cases"]]
+  expect_gte(length(cases), 8L)
+  never_members <- c("retry", "pacing", "budget")
+  for (case in cases) {
+    canonical <- enc2utf8(case[["canonical"]])
+    digest <- digest::digest(canonical, algo = "sha256", serialize = FALSE)
+    expect_identical(substr(digest, 1L, 12L), case[["fingerprint"]], info = case[["name"]])
+    # The canonical text is the configuration: the same members, sorted, none null.
+    parsed <- jsonlite::fromJSON(canonical, simplifyVector = FALSE)
+    configuration <- case[["configuration"]]
+    expect_identical(names(parsed), sort(names(configuration), method = "radix"),
+                     info = case[["name"]])
+    expect_false(any(never_members %in% names(parsed)), info = case[["name"]])
+    expect_false(any(vapply(parsed, is.null, NA)), info = case[["name"]])
+    expect_false(grepl("[ \n]\"[a-z-]+\":|: |, \"", sub("\"system-prompt\":\".*", "", canonical)),
+                 info = case[["name"]])
+    for (key in names(configuration)) {
+      expect_equal(parsed[[key]], configuration[[key]], info = paste(case[["name"]], key))
+    }
+  }
+  by_name <- stats::setNames(cases, vapply(cases, function(case) case[["name"]], ""))
+  expect_identical(by_name[["temperature-zero-as-float"]][["fingerprint"]],
+                   by_name[["temperature-zero-as-integer"]][["fingerprint"]])
+  expect_false(identical(by_name[["every-key"]][["fingerprint"]],
+                         by_name[["temperature-differs"]][["fingerprint"]]))
+  stock <- paste0(paste(readLines(file.path(dir, "stock", "answers-the-question@1.md"),
+                                  encoding = "UTF-8", warn = FALSE), collapse = "\n"), "\n")
+  expect_identical(by_name[["stock-answers-the-question"]][["configuration"]][["system-prompt"]],
+                   stock)
+})
