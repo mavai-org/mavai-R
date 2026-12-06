@@ -141,6 +141,36 @@ if (!is.null(manifest)) {
   }
 }
 
+# The mock language-model server's configuration files, beside the corpus:
+# each validates against the mavai-mock-lm/1 schema, so they are checked
+# here with no server involved. The schema is hosted in schema/ and the
+# server vendors it.
+mock_schema <- "schema/mavai-mock-lm-1.schema.json"
+mock_files <- sort(Sys.glob("inst/formats/mock/*.yaml"))
+if (length(mock_files) > 0L) {
+  mock_validator <- tryCatch(
+    jsonvalidate::json_validator(mock_schema, engine = "ajv"),
+    error = function(e) e
+  )
+  if (inherits(mock_validator, "error")) {
+    cat(sprintf("FAIL  %s does not compile: %s\n",
+                mock_schema, conditionMessage(mock_validator)))
+    failures <- failures + 1L
+  } else {
+    cat(sprintf("ok    %s compiles (ajv, draft 2020-12)\n", mock_schema))
+    for (path in mock_files) {
+      ok <- mock_validator(read_yaml_as_json(path), verbose = TRUE)
+      if (isTRUE(ok)) {
+        cat(sprintf("ok    %s validates\n", path))
+      } else {
+        cat(sprintf("FAIL  %s does not validate\n", path))
+        print(attr(ok, "errors"))
+        failures <- failures + 1L
+      }
+    }
+  }
+}
+
 if (failures > 0L) {
   cat(sprintf("\n%d format validation failure(s)\n", failures))
   quit(status = 1L)

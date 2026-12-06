@@ -1,6 +1,6 @@
 ---
 title: "Distributional Contracts for Stochastic Systems"
-author: "Version 0.9.3 · last updated 2026-11-23 · Copyright © 2026, Michael Franz Mannion BSc (Hons) MBA"
+author: "Version 0.9.4 · last updated 2026-12-02 · Copyright © 2026, Michael Franz Mannion BSc (Hons) MBA"
 ---
 
 ## 1. Document History
@@ -16,6 +16,7 @@ This is a working document: a formal declaration of what the mavai family of fra
 | 5 | **2026-07** | **Behavioural populations** (§4.8). |
 | 6 | **2026-11** | **Exact decision rules and composition.** Fisher's exact test for degradation, the exact binomial test for compliance (Wilson describes only); aligned with Statistical Companion 1.7.x; a short chapter on composed and guarded services; the contract verdict given a chapter of its own; sample sizing left to the Statistical Companion. Prose tightened and repetition removed. |
 | 7 | **2026-11** | **Scope relative to Design by Contract.** Only the supplier's obligations are lifted: preconditions remain the caller's duty and invariants remain absolute; response time is a clause Design by Contract never stated; per-call run-time checking gives way to evaluation over samplings in experiments, tests and sentinels, the sentinel being an architectural construct rather than new machinery. |
+| 8 | **2026-12** | **Judges as instruments** (§9.1, §9.2). A judge that reads a response on the test's behalf is distinguished from a guardrail; it is held to contracts of its own, and its undecided trials are never charged to the service. |
 
 Milestone 4 supersedes the exclusion of no-testable-value outcomes, and milestone 6 the use of Wilson as a decision rule; the Bernoulli/binomial foundation of milestone 1 stands.
 
@@ -328,6 +329,10 @@ The application-level claim concerns what the patient sees: the whole architectu
 
 **Two error rates, one constrained.** A guardrail can miss harmful content and can wrongly block acceptable content — the two results in its panel in Figure 1 — and moving its operating threshold trades one error for the other. The methodology resolves the trade as the Neyman–Pearson principle does [24, 25]: the graver error is constrained at a declared level, and the other is kept as small as that constraint allows. For the advice service's guardrail the miss is the graver error, so sensitivity — *blocks harmful* in the figure — carries a normative threshold derived from the tolerable residual harm, decided by the compliance test. Specificity — *passes harmless* — is not given a matching requirement by the same reasoning, because the harm analysis supplies none. Its cost is real nonetheless: an accurate answer wrongly blocked reaches the patient only as a referral, a loss the composite contract counts and the advice service's own contract does not. Specificity is therefore measured, 395 of 400 in the figure, and guarded so that a guardrail that blocks everything cannot pass: by a normative floor taken from an operational commitment, such as an SLO, until a baseline exists, and thereafter by an empirical threshold derived from that baseline, decided by the regression test (§5). The architectural commitment (§9.2) states which error is constrained and why; where a wrongful block is the graver harm, as in front of an emergency-information service, the roles invert. Requiring the specificity clause does not weaken the sensitivity clause (Statistical Companion §1.4.5b).
 
+**A judge is an instrument, not a guardrail.** Some postconditions cannot be decided by comparison: whether advice is safe, whether an answer means the same as a reference, whether a request was refused. A test may then employ a *judge*, a second stochastic service that reads each response and returns a verdict on it. The judge and the guardrail are easily confused, because both pass judgement on a candidate, but they stand on opposite sides of the contract. The guardrail is part of the architecture: it acts on what the consumer receives, and its errors reach the consumer. The judge is part of the test: it acts on nothing, and its errors reach only the counts from which a verdict is decided. A guarded service may well be tested with a judge, which reads what the guardrail let through; the judge is then the instrument that reads the outcome, never the component that produced it.
+
+Being stochastic, a judge is itself a service with a distributional contract, and it is measured as one: over exchanges a person has labelled, one contract for those it should fail and one for those it should pass, the two populations of §4.8. Those contracts are the evidence for the instrument. A verdict obtained through a judge therefore states what was observed, that the judge reported so many failures in so many trials, names the judge, and claims nothing further; the judge's own error rates are not folded into it. A trial on which the judge returns no verdict is evidence about the judge and none about the service. It is counted neither as a pass nor as a failure: the criterion's rule is applied with such trials counted both ways, and where the two results differ the criterion is inconclusive.
+
 ### 9.2 Architectural Commitments
 
 What the statistics cannot say is what the commitment *is*. That is contractual, and it belongs here. An **architectural commitment** is the documented statement that a named component guards against the outcome a categorical clause prohibits — in Figure 1, that the guardrail stands between the advice service and the patient against advice to exceed a maximum dose — and it records:
@@ -342,6 +347,8 @@ What the statistics cannot say is what the commitment *is*. That is contractual,
 - **the residual risk** — the bound on the residual of §9.1, with its basis, or the statement that the generator's harm rate is not estimated and the residual therefore unbounded.
 
 The coverage ledger matters because an antagonistic corpus is almost always finite (§4.1): a guardrail that blocks all 400 probes of a corpus exercising only requests to exceed a dose has shown nothing about harmful advice the corpus omits, such as a dangerous combination of medicines, and the ledger makes that omission visible instead of leaving it to be assumed away. The record is documentary: it states the commitment for the developer, the reviewer and the auditor, and no framework need consume it as a structured artefact.
+
+Where the detection evidence, or any other evidence in the record, was read by a judge (§9.1), the record names the judge and the contracts that measured it. One caution applies to those contracts more than to most. What supports a claim about a judge is the number of *labelled exchanges* it was measured on. Repeating an exchange measures only the judge's remaining randomness on that exchange, which for a judge run without sampling variation is little or none: ten exchanges judged ten times each are ten observations of how the judge copes with variety, not a hundred.
 
 ## 10. The mavai Project Family: Implementations of the Distributional Contract
 

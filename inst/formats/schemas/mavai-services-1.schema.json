@@ -60,7 +60,7 @@
         "type": {
           "type": "string",
           "minLength": 1,
-          "$comment": "SII.7: names a service implementation in the type registry — a built-in (language-model) or a user type registered in host code. Registry resolution is semantic, manifest-carried."
+          "$comment": "SII.7: names a service implementation in the type registry — a built-in (language-model, language-model-judge) or a user type registered in host code. Registry resolution is semantic, manifest-carried."
         },
         "configuration": {
           "type": "object",
@@ -100,28 +100,51 @@
             }
           },
           "else": {
-            "properties": {
-              "configuration": {
-                "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
-                "additionalProperties": {"$ref": "#/$defs/scalarValue"},
-                "$comment": "SII.7: for a user-registered type the factory's signature is the configuration schema (validated by the reader at load time, not expressible here); values are scalars. The reader-level pacing key (SII.8) is the reader's, never the factory's."
-              },
-              "explorations": {
-                "items": {
-                  "type": "object",
-                  "minProperties": 1,
-                  "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
-                  "additionalProperties": {"$ref": "#/$defs/scalarValue"}
+            "if": {
+              "properties": {"type": {"const": "language-model-judge"}},
+              "required": ["type"]
+            },
+            "then": {
+              "properties": {
+                "configuration": {"$ref": "#/$defs/languageModelJudgeConfiguration"},
+                "explorations": {
+                  "items": {"$ref": "#/$defs/languageModelJudgeDelta"}
+                },
+                "optimizations": {
+                  "items": {
+                    "properties": {"initial": {"$ref": "#/$defs/languageModelJudgeDelta"}}
+                  }
+                },
+                "budget": {
+                  "properties": {"on-exhausted": {"enum": ["inconclusive", "evaluate-partial"]}},
+                  "$comment": "SII.3 / SII.8 (2026-11-29): on-exhausted: fail is refused on a judge — it would charge the service with the judge's budget."
                 }
-              },
-              "optimizations": {
-                "items": {
-                  "properties": {
-                    "initial": {
-                      "type": "object",
-                      "minProperties": 1,
-                      "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
-                      "additionalProperties": {"$ref": "#/$defs/scalarValue"}
+              }
+            },
+            "else": {
+              "properties": {
+                "configuration": {
+                  "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
+                  "additionalProperties": {"$ref": "#/$defs/scalarValue"},
+                  "$comment": "SII.7: for a user-registered type the factory's signature is the configuration schema (validated by the reader at load time, not expressible here); values are scalars. The reader-level pacing key (SII.8) is the reader's, never the factory's."
+                },
+                "explorations": {
+                  "items": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
+                    "additionalProperties": {"$ref": "#/$defs/scalarValue"}
+                  }
+                },
+                "optimizations": {
+                  "items": {
+                    "properties": {
+                      "initial": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "properties": {"pacing": {"$ref": "#/$defs/pacing"}},
+                        "additionalProperties": {"$ref": "#/$defs/scalarValue"}
+                      }
                     }
                   }
                 }
@@ -279,7 +302,8 @@
           },
           "$comment": "SII.3 (amendment 2026-07-25): the author-declared capability allowance — a closed set; the per-modality media capabilities gate the encoding of file-sourced input parts (an undeclared capability is never sent silently). Adapter-encodability refusals are semantic, manifest-carried; the allowance is fingerprinted into provenance."
         },
-        "pacing": {"$ref": "#/$defs/pacing"}
+        "pacing": {"$ref": "#/$defs/pacing"},
+        "retry": {"$ref": "#/$defs/retry"}
       },
       "$comment": "SII.3: the type: language-model configuration block holds every parameter; no parameter may appear outside it. Token budgets live in the sibling budget: block (SII.8), never here. Secrets never appear in this file — credentials are environment-only."
     },
@@ -306,9 +330,115 @@
             "enum": ["response-schema", "prompt-caching", "thinking", "image-input", "document-input", "audio-input"]
           }
         },
-        "pacing": {"$ref": "#/$defs/pacing"}
+        "pacing": {"$ref": "#/$defs/pacing"},
+        "retry": {"$ref": "#/$defs/retry"}
       },
       "$comment": "Part I / SII.6: a partial language-model configuration — an exploration entry's deviations, or an optimization entry's initial: overlay — the same key vocabulary, nothing required."
+    },
+    "judgeSystemPromptValue": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "required": ["file"],
+          "additionalProperties": false,
+          "properties": {
+            "file": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["stock"],
+          "additionalProperties": false,
+          "properties": {
+            "stock": {"type": "string", "pattern": "^judge/[a-z0-9]+(-[a-z0-9]+)*@[1-9][0-9]*$"}
+          }
+        }
+      ],
+      "$comment": "SII.3 (judge amendment, 2026-12-02): a judge's system prompt is an inline string, {file: <path>}, or {stock: judge/<name>@<version>} — a stock instruction shipped byte-identical with every reader; the resolved text is the covariate. That the identifier names a shipped stock instruction is semantic, manifest-carried."
+    },
+    "judgeRequestTemplateValue": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "required": ["file"],
+          "additionalProperties": false,
+          "properties": {"file": {"type": "string", "minLength": 1}}
+        }
+      ],
+      "$comment": "SII.3 (request template, 2026-12-06): a judge's own user message, inline or {file: <path>}, sent in place of the default layout with the placeholders {{input}}, {{response}} and {{rubric}} replaced; the resolved text is a member of the fingerprint. That every {{ begins one of the three placeholders or is escaped, and that {{response}} appears, is semantic, manifest-carried."
+    },
+    "languageModelJudgeConfiguration": {
+      "type": "object",
+      "required": ["system-prompt"],
+      "additionalProperties": false,
+      "not": {
+        "required": ["request-template"],
+        "properties": {"system-prompt": {"type": "object", "required": ["stock"]}},
+        "$comment": "SII.3 (request template, 2026-12-06): request-template: beside a stock system prompt is refused — each stock text is written against the default layout."
+      },
+      "properties": {
+        "system-prompt": {"$ref": "#/$defs/judgeSystemPromptValue"},
+        "request-template": {"$ref": "#/$defs/judgeRequestTemplateValue"},
+        "provider": {"enum": ["openai", "anthropic", "ollama", "mistral", "apertus"]},
+        "model": {"type": "string", "minLength": 1},
+        "temperature": {"type": "number"},
+        "top-p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "thinking": {"enum": ["adaptive", "none"]},
+        "prompt-caching": {"type": "boolean"},
+        "max-tokens": {"type": "integer", "minimum": 1, "maximum": 16000},
+        "deadline-ms": {"type": "integer", "minimum": 1},
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["response-schema", "prompt-caching", "thinking", "image-input", "document-input", "audio-input"]
+          }
+        },
+        "pacing": {"$ref": "#/$defs/pacing"},
+        "retry": {"$ref": "#/$defs/retry"}
+      },
+      "$comment": "SII.3 (judge amendment, 2026-12-02): the type: language-model-judge configuration — every language-model key under the same name except response-schema, which is refused because the type fixes the answer to mavai-judgement/1. No capabilities declaration is required of a judge."
+    },
+    "languageModelJudgeDelta": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "system-prompt": {"$ref": "#/$defs/judgeSystemPromptValue"},
+        "request-template": {"$ref": "#/$defs/judgeRequestTemplateValue"},
+        "provider": {"enum": ["openai", "anthropic", "ollama", "mistral", "apertus"]},
+        "model": {"type": "string", "minLength": 1},
+        "temperature": {"type": "number"},
+        "top-p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "thinking": {"enum": ["adaptive", "none"]},
+        "prompt-caching": {"type": "boolean"},
+        "max-tokens": {"type": "integer", "minimum": 1, "maximum": 16000},
+        "deadline-ms": {"type": "integer", "minimum": 1},
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["response-schema", "prompt-caching", "thinking", "image-input", "document-input", "audio-input"]
+          }
+        },
+        "pacing": {"$ref": "#/$defs/pacing"},
+        "retry": {"$ref": "#/$defs/retry"}
+      },
+      "$comment": "SII.3 / SII.6 (judge amendment, 2026-12-02): a partial judge configuration, for a judge explored or optimized as the service under test."
+    },
+    "retry": {
+      "type": "object",
+      "required": ["attempts"],
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {"type": "integer", "minimum": 1},
+        "delay-ms": {"type": "integer", "minimum": 0}
+      },
+      "$comment": "SII.3 (adopted 2026-11-29): the reader-level retry key, inside configuration: on the two language-model types only. attempts counts the tries in all, the first included; delay-ms is the fixed wait between tries, immediate when omitted. Delivery failures only, under SII.3's table. A covariate of a service under test; outside a judge's fingerprint when the judge serves as an instrument."
     },
     "pacing": {
       "type": "object",

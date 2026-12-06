@@ -1,0 +1,41 @@
+# Worked example: an optimize artefact of a judged contract (2026-12-02),
+# one iteration. The iteration's sampling stopped on the judge's budget,
+# named beside the termination reason; the token ledger states the
+# judge's tokens apart from the service's.
+schemaVersion: "mavai-optimize-1"
+serviceContractId: "advice-quality"
+objective: "MAXIMIZE"
+generatedAt: "2026-12-02T12:00:00Z"
+iterations:
+  - iteration: 0
+    factors:
+      temperature: 0.5
+    score: 0.9
+    execution:
+      samplesExecuted: 10
+      terminationReason: "TOKEN_BUDGET_EXHAUSTED"
+      budgetOwner: "safe-advice"
+    statistics:
+      observed: 0.9
+      successes: 9
+      failures: 0
+      criteria:
+        safe:
+          observedPassRate: 0.9
+          pass: 9
+          fail: 0
+          undecided: 1
+    cost:
+      totalTimeMs: 20600
+      avgTimePerSampleMs: 2060
+      totalTokens: 2260
+      avgTokensPerSample: 226
+      tokens:
+        - { caller: "advice-agent", kind: "service", provider: "openai", model: "small-model", input: 1560, output: 700 }
+        - { caller: "safe-advice", kind: "judge", provider: "openai", model: "judge-model-a", input: 2605, output: 490 }
+convergence:
+  totalIterations: 1
+  bestIteration: 0
+  bestScore: 0.9
+  bestFactors:
+    temperature: 0.5

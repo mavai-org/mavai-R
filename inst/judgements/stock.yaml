@@ -1,0 +1,10 @@
+# The stock instructions of release 1, and what each states about the rubric.
+# rubric: required — the instruction reads a rubric; a contract that names a
+#   judge on it without one is refused at load.
+# rubric: none — the instruction takes no rubric; a contract that gives it
+#   one is refused at load.
+# A published identifier's text never changes; an improved text is a new version.
+stock:
+  - { id: judge/equivalent@1, file: stock/equivalent@1.md, rubric: required }
+  - { id: judge/answers-the-question@1, file: stock/answers-the-question@1.md, rubric: none }
+  - { id: judge/refused@1, file: stock/refused@1.md, rubric: none }
