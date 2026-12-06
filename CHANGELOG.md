@@ -12,9 +12,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 Formats (`formats-v0.17.0.zip`):
 
 - `mavai-contract-1.schema.json`: the postcondition form `judge:` (a criterion's form, a `postconditions:` entry, a per-input `expected:` entry) and its operand `rubric:`, allowed only under an input and only beside `judge:`.
+- **A judge may declare its own user message.** `request-template:` on a `language-model-judge`, inline or `{file: <path>}`: the template is sent in place of the default layout, with the placeholders `{{input}}`, `{{response}}` and `{{rubric}}` replaced, verbatim and in one pass. `{{response}}` is required; any other `{{` is refused unless escaped as `\{{`; a template with no `{{rubric}}` makes a judge that takes no rubric; the key is refused beside a stock instruction. The default layout is unchanged for a judge that declares none.
 - **A judge under test takes named values.** Each input of a contract whose `service:` is a judge is a judged exchange: an entry with `input:`, `response:` and an optional `rubric:`, each a string. A positional list is refused, as is a judged exchange in a contract whose service is not a judge.
 - `mavai-services-1.schema.json`: the built-in type `language-model-judge` (the `language-model` keys minus `response-schema`; `system-prompt` gains the `{stock: judge/<name>@<version>}` form; `on-exhausted: fail` is refused on its budget), and the reader-level key `retry` (`attempts`, `delay-ms`) on both language-model types.
-- Corpus, valid: `contract-judge-criterion`, `contract-judge-postconditions`, `contract-judge-per-input-rubric`, `contract-judge-under-test`, `services-judges`, `services-judge-name-mismatch`, `services-retry`, `services-response-schema-without-allowance`. Invalid: 27 cases over 21 new categories, 13 structural and 8 semantic.
+- Corpus, valid: `contract-judge-criterion`, `contract-judge-postconditions`, `contract-judge-per-input-rubric`, `contract-judge-under-test`, `services-judges`, `services-judge-name-mismatch`, `services-retry`, `services-response-schema-without-allowance`, `services-judge-request-template`, `contract-judge-request-template`. Invalid: 32 cases over 25 new categories, 14 structural and 11 semantic.
 - New `inst/formats/mock/`: `judged.yaml`, the configuration of the family's mock language-model server for every framework's run-time tests of judged criteria, with a README saying what each model is for. It is written to the format `mavai-mock-lm/1` and names that format version, not a release of the server.
 - **The manifest gains an optional `services:` key on a contract entry**: the services file under `valid/` the contract is loaded with. A judged contract resolves its `judge:` names against a services file, so its outcome holds against that file. Entries without the key are loaded as before.
 - Every earlier corpus file validates unchanged.
@@ -23,7 +24,8 @@ Judgements (new asset `judgements-v0.17.0.zip`, `inst/judgements/`):
 
 - `mavai-judgement-1.schema.json`: a judge's answer, `reasoning` then a `verdict` of `pass`, `fail` or `cannot-judge`.
 - `request/fixed-text-1.txt` and `request/golden-requests-1.json`: the judge request's layout, version 1, and eight golden requests stating what binds a reader.
-- `fingerprints-1.json`: eight conformance cases for a judge's configuration fingerprint (RFC 8785, SHA-256, 12 hexadecimal characters), so that every reader computes one value for one judge.
+- `request/templated-requests-1.json`: eleven templates with the user message each must produce, byte for byte, and seven templates a reader must refuse. `R/judge_request_template.R` is the oracle (`judge_request_render`, `judge_request_template_refusal`).
+- `fingerprints-1.json`: ten conformance cases for a judge's configuration fingerprint (RFC 8785, SHA-256, 12 hexadecimal characters), so that every reader computes one value for one judge. Two are for a judge with a request template: the template's text is a member, and `request-layout` is then absent.
 - `stock.yaml` and `stock/`: the stock instructions `judge/equivalent@1` (requires a rubric), `judge/answers-the-question@1` and `judge/refused@1` (take none). **They have not been run against a real model and carry no claim of accuracy**; the README says so.
 
 Interchange (`interchange-v0.17.0.zip`):

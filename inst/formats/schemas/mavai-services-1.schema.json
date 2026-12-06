@@ -357,12 +357,30 @@
       ],
       "$comment": "SII.3 (judge amendment, 2026-12-02): a judge's system prompt is an inline string, {file: <path>}, or {stock: judge/<name>@<version>} — a stock instruction shipped byte-identical with every reader; the resolved text is the covariate. That the identifier names a shipped stock instruction is semantic, manifest-carried."
     },
+    "judgeRequestTemplateValue": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "required": ["file"],
+          "additionalProperties": false,
+          "properties": {"file": {"type": "string", "minLength": 1}}
+        }
+      ],
+      "$comment": "SII.3 (request template, 2026-12-06): a judge's own user message, inline or {file: <path>}, sent in place of the default layout with the placeholders {{input}}, {{response}} and {{rubric}} replaced; the resolved text is a member of the fingerprint. That every {{ begins one of the three placeholders or is escaped, and that {{response}} appears, is semantic, manifest-carried."
+    },
     "languageModelJudgeConfiguration": {
       "type": "object",
       "required": ["system-prompt"],
       "additionalProperties": false,
+      "not": {
+        "required": ["request-template"],
+        "properties": {"system-prompt": {"type": "object", "required": ["stock"]}},
+        "$comment": "SII.3 (request template, 2026-12-06): request-template: beside a stock system prompt is refused — each stock text is written against the default layout."
+      },
       "properties": {
         "system-prompt": {"$ref": "#/$defs/judgeSystemPromptValue"},
+        "request-template": {"$ref": "#/$defs/judgeRequestTemplateValue"},
         "provider": {"enum": ["openai", "anthropic", "ollama", "mistral", "apertus"]},
         "model": {"type": "string", "minLength": 1},
         "temperature": {"type": "number"},
@@ -390,6 +408,7 @@
       "additionalProperties": false,
       "properties": {
         "system-prompt": {"$ref": "#/$defs/judgeSystemPromptValue"},
+        "request-template": {"$ref": "#/$defs/judgeRequestTemplateValue"},
         "provider": {"enum": ["openai", "anthropic", "ollama", "mistral", "apertus"]},
         "model": {"type": "string", "minLength": 1},
         "temperature": {"type": "number"},

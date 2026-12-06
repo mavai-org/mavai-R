@@ -83,7 +83,7 @@ test_that("every fingerprint case is the digest of its canonical text", {
                      info = case[["name"]])
     expect_false(any(never_members %in% names(parsed)), info = case[["name"]])
     expect_false(any(vapply(parsed, is.null, NA)), info = case[["name"]])
-    expect_false(grepl("[ \n]\"[a-z-]+\":|: |, \"", sub("\"system-prompt\":\".*", "", canonical)),
+    expect_false(grepl("[ \n]\"[a-z-]+\":|: |, \"", sub("\"(request-template|system-prompt)\":\".*", "", canonical)),
                  info = case[["name"]])
     for (key in names(configuration)) {
       expect_equal(parsed[[key]], configuration[[key]], info = paste(case[["name"]], key))
@@ -98,4 +98,45 @@ test_that("every fingerprint case is the digest of its canonical text", {
                                   encoding = "UTF-8", warn = FALSE), collapse = "\n"), "\n")
   expect_identical(by_name[["stock-answers-the-question"]][["configuration"]][["system-prompt"]],
                    stock)
+})
+
+test_that("every templated request is what the oracle renders", {
+  path <- file.path(judgements_dir(), "request", "templated-requests-1.json")
+  templated <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  expect_gte(length(templated[["cases"]]), 10L)
+  for (case in templated[["cases"]]) {
+    expect_null(judge_request_template_refusal(case[["template"]]), info = case[["name"]])
+    rendered <- judge_request_render(
+      case[["template"]], case[["input"]], case[["response"]], case[["rubric"]]
+    )
+    expect_identical(enc2utf8(rendered), enc2utf8(case[["userMessage"]]), info = case[["name"]])
+  }
+  names <- vapply(templated[["cases"]], function(case) case[["name"]], character(1))
+  by_name <- stats::setNames(templated[["cases"]], names)
+  expect_false(grepl("Must not reveal", sub("RUBRIC: .*$", "", by_name[["one-pass"]][["userMessage"]])))
+  expect_true(endsWith(by_name[["rubric-absent-is-empty"]][["userMessage"]], "Reference: "))
+})
+
+test_that("every refused template is refused for the reason named", {
+  path <- file.path(judgements_dir(), "request", "templated-requests-1.json")
+  templated <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  expect_gte(length(templated[["refused"]]), 6L)
+  for (case in templated[["refused"]]) {
+    expect_identical(
+      judge_request_template_refusal(case[["template"]]), case[["refusal"]],
+      info = case[["name"]]
+    )
+  }
+})
+
+test_that("a templated judge's fingerprint has the template and no layout", {
+  path <- file.path(judgements_dir(), "fingerprints-1.json")
+  cases <- jsonlite::fromJSON(path, simplifyVector = FALSE)[["cases"]]
+  names <- vapply(cases, function(case) case[["name"]], character(1))
+  by_name <- stats::setNames(cases, names)
+  templated <- by_name[["request-template"]][["configuration"]]
+  expect_true("request-template" %in% names(templated))
+  expect_false("request-layout" %in% names(templated))
+  expect_false(identical(by_name[["request-template"]][["fingerprint"]],
+                         by_name[["request-template-differs"]][["fingerprint"]]))
 })

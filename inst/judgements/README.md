@@ -7,6 +7,7 @@ Canonical artefacts for the `language-model-judge` service type of `mavai-servic
 | `mavai-judgement-1.schema.json` | The answer every judge gives: `reasoning`, then `verdict`, one of `pass`, `fail`, `cannot-judge`. |
 | `request/fixed-text-1.txt` | The fixed explanatory text that opens the user message of every judge request. Layout version 1. |
 | `request/golden-requests-1.json` | Golden requests: for given input, response and rubric, the user message a reader must send. |
+| `request/templated-requests-1.json` | Conformance cases for a judge's own request template: a template with its input, response and rubric, and the user message a reader must send, byte for byte; and templates a reader must refuse. |
 | `stock.yaml` | The stock instructions, each with its file and its statement on the rubric (`required` or `none`). |
 | `stock/*.md` | The stock instructions' texts. A reader ships them byte-identical. |
 | `fingerprints-1.json` | Conformance cases for a judge's configuration fingerprint: a resolved configuration, its canonical text and the fingerprint a reader must compute. |
@@ -18,6 +19,8 @@ A judge request is the judge's `system-prompt` as the system message, unchanged,
 The layout's version (1) and the judgement schema's version (1) are part of a judge's configuration fingerprint. A change to the fixed text or to the object's shape is a new layout version.
 
 ## The fingerprint
+
+**A request template replaces the default layout.** A judge that declares `request-template` is sent the template as its whole user message, with `{{input}}`, `{{response}}` and `{{rubric}}` replaced; the fixed text and the JSON object are not sent. `R/judge_request_template.R` is the oracle: `judge_request_render` renders a template and `judge_request_template_refusal` says why one is refused. The template's text is a member of the fingerprint, in place of the default layout's version.
 
 A judge's fingerprint is the first 12 hexadecimal characters of the SHA-256 digest of its content-determining configuration, written as one JSON object by RFC 8785 and encoded as UTF-8. Every reader computes the same value for the same judge, so a verdict's judge can be matched with the judge's own records whichever framework wrote them. `fingerprints-1.json` gives the cases. `retry`, `pacing` and `budget` are never members: they change how many judgements arrive, not what a judgement says.
 
