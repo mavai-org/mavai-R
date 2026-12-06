@@ -527,6 +527,23 @@
             }
           },
           "$comment": "Part I, input-specific postconditions: an {input, expected} entry carrying input-specific expectations."
+        },
+        {
+          "type": "object",
+          "required": ["input", "response"],
+          "additionalProperties": false,
+          "properties": {
+            "input": {"type": "string"},
+            "response": {"type": "string"},
+            "rubric": {"type": "string"},
+            "expected": {
+              "oneOf": [
+                {"$ref": "#/$defs/expectedEntry"},
+                {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/expectedEntry"}}
+              ]
+            }
+          },
+          "$comment": "Part I, input values (amendment 2026-12-06): a judged exchange, the input of a judge under test. It names what a judge is sent: the input, the response and an optional rubric, each a string. response: marks the entry. Legal only when the contract's service: is a judge, and then the only legal shape — semantic, manifest-carried."
         }
       ]
     },

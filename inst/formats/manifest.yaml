@@ -101,6 +101,8 @@ categories:
   judge-stock-requires-rubric: { spec: "MAVAI-CONTRACT-FORMAT.md Part I (judged postconditions, 2026-12-02)", refusal: semantic }
   judge-stock-takes-no-rubric: { spec: "MAVAI-CONTRACT-FORMAT.md Part I (judged postconditions, 2026-12-02)", refusal: semantic }
   judge-under-test-input-shape: { spec: "MAVAI-SERVICES-FORMAT.md §II.3 (judge amendment, 2026-12-02)", refusal: semantic }
+  judged-exchange-without-judge: { spec: "MAVAI-CONTRACT-FORMAT.md Part I (input values, 2026-12-06)", refusal: semantic }
+  judged-exchange-shape: { spec: "MAVAI-CONTRACT-FORMAT.md Part I (input values, 2026-12-06)", refusal: structural }
   # ── mavai-services/1 ──────────────────────────────────────────────
   services-format-identifier: { spec: "MAVAI-SERVICES-FORMAT.md §II.5", refusal: structural }
   services-block-missing: { spec: "MAVAI-SERVICES-FORMAT.md Part I; §II.5", refusal: structural }
@@ -274,6 +276,11 @@ corpus:
   - { file: judge-stock-requires-rubric-input.yaml, format: mavai-contract/1, outcome: refused, category: judge-stock-requires-rubric, services: services-judges.yaml }
   - { file: judge-stock-takes-no-rubric.yaml, format: mavai-contract/1, outcome: refused, category: judge-stock-takes-no-rubric, services: services-judges.yaml }
   - { file: judge-under-test-input-shape.yaml, format: mavai-contract/1, outcome: refused, category: judge-under-test-input-shape, services: services-judges.yaml }
+  - { file: judge-under-test-positional-list.yaml, format: mavai-contract/1, outcome: refused, category: judge-under-test-input-shape, services: services-judges.yaml }
+  - { file: judged-exchange-without-judge.yaml, format: mavai-contract/1, outcome: refused, category: judged-exchange-without-judge, services: services-judges.yaml }
+  - { file: judged-exchange-rubric-without-response.yaml, format: mavai-contract/1, outcome: refused, category: judged-exchange-shape }
+  - { file: judged-exchange-unknown-key.yaml, format: mavai-contract/1, outcome: refused, category: judged-exchange-shape }
+  - { file: judged-exchange-response-not-text.yaml, format: mavai-contract/1, outcome: refused, category: judged-exchange-shape }
   # ── invalid/ — mavai-services/1 ───────────────────────────────────
   - { file: services-format-identifier.yaml, format: mavai-services/1, outcome: refused, category: services-format-identifier }
   - { file: services-block-missing.yaml, format: mavai-services/1, outcome: refused, category: services-block-missing }
