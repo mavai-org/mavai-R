@@ -5,7 +5,17 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
-## [0.17.0] — unreleased
+## [0.17.1] — unreleased
+
+**Corpus only: the judged cases no longer depend on run controls.** No schema, rule, verdict or fixture value changes.
+
+Formats (`formats-v0.17.1.zip`):
+
+- `services-judges.yaml`, which thirteen judged contract cases are loaded with, declared `pacing:` and `budget:` on one judge. A reader that has judged criteria but not yet run controls refused the file, and with it every case that names it, so those cases could only be declared exemptions. The file now declares no run controls.
+- New valid case `services-judges-run-controls.yaml`: a judge with `pacing:` and a `budget:` of its own. A reader without run controls exempts this one case, beside `judge-on-exhausted-fail`.
+- The mock scenario `mock/judged.yaml` is unchanged: it serves the same models.
+
+## [0.17.0] — 2026-12-06
 
 **Judged criteria, and four additions for every service.** The format amendments of 2026-12-02 let a contract state a property that comparison cannot decide and hand the decision to a judge: a language model declared as a service and used as an instrument. A minor release, by the owner's ruling: each change is an in-place addition and nothing published changes meaning, but together they are a feature release. One behaviour changes for existing users of the frameworks that adopt it: an HTTP 429 becomes a failed sample, where it used to abort the run.
 
