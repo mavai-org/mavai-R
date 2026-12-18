@@ -11,7 +11,7 @@ testing frameworks across the mavai family:
 
 - **[punit](https://github.com/mavai-org/punit)** (Java)
 - **[feotest](https://github.com/mavai-org/feotest)** (Rust)
-- **[baseltest](https://github.com/mavai-org/baseltest)** (Python, planned)
+- **[baseltest](https://github.com/mavai-org/baseltest)** (Python)
 
 Each framework implements the same statistical methods independently, in its own
 language and idiom. This project provides the shared truth: if your
