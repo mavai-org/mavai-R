@@ -12,10 +12,11 @@ renumbering. Re-run it whenever citations are added, removed, or reordered.
 
 Assumptions (true of the mavai distributional-contracts document):
   * Citations are `[n]` tokens (digits only) in the prose *before* the
-    `## References` heading. Markdown links like `[punit](url)` and maths
+    references heading. Markdown links like `[punit](url)` and maths
     intervals like `[0,1]` are not matched (the regex requires digits only
     and no comma).
-  * The reference list follows the `## References` heading, one entry per
+  * The reference list follows the `## References` heading (which may be
+    numbered, as in `## 12. References`), one entry per
     line, each beginning `[n] ...`, and is the final section of the file.
   * Only `[n]` tokens that have a matching reference-list entry are treated
     as citations; a stray `[n]` in the body with no entry is left alone.
@@ -30,16 +31,18 @@ import re
 import sys
 from pathlib import Path
 
-REF_HEADING = "## References"
+# The heading may carry a section number: "## References" or "## 12. References".
+REF_HEADING = re.compile(r"^## (?:\d+\. )?References[ \t]*$", re.MULTILINE)
 CITE = re.compile(r"\[(\d+)\]")
 REF_ENTRY = re.compile(r"^\[(\d+)\]\s")
 
 
 def renumber(text: str) -> tuple[str, dict[int, int], list[int]]:
     """Return (new_text, old->new mapping, list of uncited old numbers)."""
-    if REF_HEADING not in text:
-        raise SystemExit(f"No '{REF_HEADING}' heading found.")
-    body, refs = text.split(REF_HEADING, 1)
+    heading = REF_HEADING.search(text)
+    if heading is None:
+        raise SystemExit("No '## References' heading found.")
+    body, refs = text[: heading.start()], text[heading.end() :]
 
     # Parse reference entries (single line each), preserving file order.
     entries: dict[int, str] = {}
@@ -87,7 +90,7 @@ def renumber(text: str) -> tuple[str, dict[int, int], list[int]]:
     }
     new_refs = "\n\n" + "\n\n".join(relabelled[n] for n in sorted(relabelled)) + "\n"
 
-    return new_body + REF_HEADING + new_refs, mapping, uncited
+    return new_body + heading.group(0) + new_refs, mapping, uncited
 
 
 def main() -> None:
