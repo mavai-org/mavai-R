@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.2] — unreleased
+
+The exploration and optimization standings schemas now accept fractional percentage budgets such as `"12.50%"`. This additive change preserves the spelling allowed by the contract format. The interchange validator checks both output formats against the contract grammar.
+
 ## [0.17.1] — unreleased
 
 **Corpus only: the judged cases no longer depend on run controls.** No schema, rule, verdict or fixture value changes.

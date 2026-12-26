@@ -75,6 +75,27 @@ for (name in names(formats)) {
   }
 }
 
+# A legal contract percentage must survive as the verbatim standings value.
+# Counts are strings on the wire; a bare decimal is neither a count nor a percentage.
+contract_schema <- jsonlite::fromJSON("inst/formats/schemas/mavai-contract-1.schema.json", simplifyVector = FALSE)
+contract_budget <- contract_schema[["$defs"]][["criterion"]][["properties"]][["optional-slack"]]
+stopifnot(!is.null(contract_budget))
+validates <- function(schema, value) {
+  isTRUE(jsonvalidate::json_validate(jsonlite::toJSON(value, auto_unbox = TRUE),
+    jsonlite::toJSON(schema, auto_unbox = TRUE), engine = "ajv"))
+}
+for (format in c("explore", "optimize")) {
+  schema <- jsonlite::fromJSON(formats[[format]], simplifyVector = FALSE)
+  budget <- schema[["$defs"]][["standings"]][["properties"]][["optionalSlack"]]
+  for (value in c("0%", "20%", "12.5%", "012.500%", "0.001%", "12.5", "-1%", ".5%", "1.%")) {
+    expected <- value %in% c("0%", "20%", "12.5%", "012.500%", "0.001%")
+    stopifnot(validates(contract_budget, value) == expected,
+              validates(budget, value) == expected)
+  }
+  stopifnot(validates(contract_budget, 2L), validates(budget, "2"))
+}
+cat("ok    contract and both standings formats preserve fractional percentages\n")
+
 # The verdict XML interchange: every verdict-*.xml worked example validates
 # against the XSD its filename names (verdict-1.3-typical.xml -> verdict-1.3.xsd).
 # Requires xml2 (Suggests); the section is skipped with a notice when absent
