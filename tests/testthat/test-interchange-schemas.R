@@ -930,3 +930,27 @@ test_that("a record stopped on a judge defect carries no verdict value", {
                    "JUDGE_DEFECT")
   expect_true(is.na(xml2::xml_attr(xml2::xml_find_first(doc, "/v:verdict-record/v:verdict", ns), "value")))
 })
+
+test_that("verdict 1.13 extends the optional slack spelling and accepts 1.12 records", {
+  skip_if_not_installed("xml2")
+  root <- testthat::test_path("..", "..")
+  schema <- function(v) xml2::read_xml(file.path(root, "schema", paste0("verdict-", v, ".xsd")))
+  new <- schema("1.13")
+  old <- schema("1.12")
+  fixtures <- file.path(root, "inst", "interchange")
+  for (path in Sys.glob(file.path(fixtures, "verdict-1.12-*.xml"))) {
+    expect_true(as.logical(xml2::xml_validate(xml2::read_xml(path), new)))
+  }
+  doc <- xml2::read_xml(file.path(fixtures, "verdict-1.13-fractional-slack.xml"))
+  row <- xml2::xml_find_first(doc, "//*[@optional-slack]")
+  accepts <- function(xsd) as.logical(suppressWarnings(xml2::xml_validate(doc, xsd)))
+  expect_false(accepts(old))
+  for (value in c("0", "12%", "012.50%", "0.0001%")) {
+    xml2::xml_set_attr(row, "optional-slack", value)
+    expect_true(accepts(new))
+  }
+  for (value in c("1.5", "-1%", ".5%", "2.%", "1e2%")) {
+    xml2::xml_set_attr(row, "optional-slack", value)
+    expect_false(accepts(new))
+  }
+})

@@ -137,3 +137,5 @@ documentation.
 Schema evolution is additive-only behind the `schemaVersion` string:
 consumers ignore unknown fields, and a breaking change means a new version,
 never a mutation of this one.
+
+Verdict 1.13 widens the optional-check allowance to accept fractional percentages. The fractional-slack example preserves the authored spelling `012.50%`.
