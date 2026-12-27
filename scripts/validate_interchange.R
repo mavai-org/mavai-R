@@ -202,6 +202,19 @@ if (file.exists(workflow_path)) {
   cat("note  no release workflow here; bundle-completeness check skipped\n")
 }
 
+grid_cases <- yaml::read_yaml("inst/interchange/refining-grid-points.yaml")$cases
+for (case in grid_cases) {
+  indices <- seq_len(floor((case$hi - case$lo) / case$step))
+  interior <- round(case$lo + indices * case$step, 12L)
+  points <- c(case$lo, interior[interior > case$lo & interior < case$hi - 1e-9], case$hi)
+  if (!identical(as.numeric(case$points), as.numeric(points))) {
+    cat(sprintf("FAIL  bounded refining grid: %s\n", case$name))
+    failures <- failures + 1L
+  } else {
+    cat(sprintf("ok    bounded refining grid: %s\n", case$name))
+  }
+}
+
 if (failures > 0L) {
   cat(sprintf("\n%d interchange validation failure(s)\n", failures))
   quit(status = 1L)
