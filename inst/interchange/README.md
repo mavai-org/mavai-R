@@ -137,3 +137,5 @@ documentation.
 Schema evolution is additive-only behind the `schemaVersion` string:
 consumers ignore unknown fields, and a breaking change means a new version,
 never a mutation of this one.
+
+The derivation cases in `inputs-identity.yaml` supply canonical input entries, the exact pre-hash JSON text and the full baseline corpus identifier. Files use content identities and multipart entries retain part order. The text pair and the single comma-containing input exercise the legacy PUnit ambiguity.
