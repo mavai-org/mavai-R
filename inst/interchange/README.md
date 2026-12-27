@@ -139,3 +139,5 @@ consumers ignore unknown fields, and a breaking change means a new version,
 never a mutation of this one.
 
 Verdict 1.13 widens the optional-check allowance to accept fractional percentages. The fractional-slack example preserves the authored spelling `012.50%`.
+
+Verdict 1.14 adds independently optional `origin` and `contract-ref` attributes on each functional criterion. Each value describes that row. The existing record-level provenance remains the summary for consumers that read it. A row without these attributes makes no row-level provenance claim.

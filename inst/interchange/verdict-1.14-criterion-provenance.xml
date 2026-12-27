@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<verdict-record xmlns="http://mavai.org/verdict/1.0" version="1.14" methodology-version="1.5.0" timestamp="2026-09-26T12:10:00+00:00" generator="worked-example">
+  <identity use-case-id="offer-extraction" />
+  <execution planned-samples="100" samples-executed="100" successes="93" failures="7" elapsed-ms="151300" intent="VERIFICATION" confidence="0.95" />
+  <covariates aligned="true" />
+  <baseline source-file="offer-extraction.baseline.yaml" generated-at="2026-09-20T09:30:00+00:00" samples="1000" baseline-rate="0.951" derived-threshold="0.91" />
+  <provenance origin="SLA" contract-ref="Service agreement §4" />
+  <termination reason="COMPLETED" />
+  <functional successes="93" failures="7" pass-rate="0.93" />
+  <per-criterion>
+    <criterion origin="SLA" contract-ref="Service agreement §4" id="extraction-matches-reviewed-values-compliance" verdict="FAIL" pass="93" fail="7" inconclusive="0" total="100" observed-rate="0.93" threshold="0.90" decision-rule="compliance/exact-binomial" decision-rule-version="1" required-pass="97" />
+    <criterion origin="EMPIRICAL" id="extraction-matches-reviewed-values-regression" verdict="PASS" pass="93" fail="7" inconclusive="0" total="100" observed-rate="0.93" threshold="0.91" decision-rule="regression/fisher" decision-rule-version="1" required-pass="91" />
+    <composite mode="enforced" value="FAIL" />
+  </per-criterion>
+  <verdict value="FAIL" />
+</verdict-record>
