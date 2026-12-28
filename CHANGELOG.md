@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.2] — unreleased
+
+Additive format fixtures for input-bound criterion operands in mavai-contract/1. The corpus now labels bound and legacy scoring, duplicate input occurrences, rejected bindings, whole-assessment baseline matching and bounded evidence in four saved record formats. The synthetic museum requests can be replayed with mavai-mock-lm 0.1.0.
+
 ## [0.17.1] — unreleased
 
 **Corpus only: the judged cases no longer depend on run controls.** No schema, rule, verdict or fixture value changes.

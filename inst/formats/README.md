@@ -50,3 +50,11 @@ Each tagged release bundles this directory as `formats-vX.Y.Z.zip`
 alongside `cases-vX.Y.Z.zip`. The *format* version (`mavai-contract/1` →
 `/2`) and the *artefact* release version move independently; the manifest
 records which format version(s) the corpus covers.
+
+## Input-bound operand conformance
+
+The manifest labels structural acceptance and semantic refusals. For an ordinary input, resolve each complete `from-input` comparison or rubric against that occurrence's `values` before sampling. Preserve the operand's literal type and all existing validation. Only the service input reaches its binding. A valid file containing legacy `expected` issues one diagnostic at its first occurrence per load or compilation. Legacy checks retain their order, scope and optional slack.
+
+The labels in `corpus/bindings/trials.yaml` are binding on execution. Input indices are zero-based. Each judge receives the same service response. The equivalence judge alone receives the reference. Replay the synthetic requests with Python 3, PyYAML and `python3 scripts/check_museum_mock.py /path/to/mavai-mock-lm` in the source checkout. The binary must be version 0.1.0. The replay can only address its own loopback server.
+
+In `corpus/bindings/identity.json`, compare the complete digest. Entries in a match group are interchangeable; different groups require fresh measurement. The preimage is supplied for byte-level diagnostics. Keep the existing corpus identity and judge covariates. Use the assessment covariate only when a bound check consumes data. The four bound-passages examples in the interchange asset use existing standings fields. Input occurrence and criterion/check identity locate a row; expected and observed hold bounded excerpts. Missing or elided data stays missing. A failed trial contributes to the criterion's counts; the longer probabilistic test example passes despite two failed trials.

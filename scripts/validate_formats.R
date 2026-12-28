@@ -175,4 +175,6 @@ if (failures > 0L) {
   cat(sprintf("\n%d format validation failure(s)\n", failures))
   quit(status = 1L)
 }
+source("scripts/validate_bound_operands.R", local = TRUE)
+validate_bound_operands()
 cat("\nall format schemas compile and the corpus validates\n")
