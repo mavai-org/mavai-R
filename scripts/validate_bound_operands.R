@@ -17,7 +17,9 @@ validate_bound_operands <- function() {
         ref <- doc$criteria[[1]]$postconditions[[2]][["equals-set"]]
         entry$values[[ref[["from-input"]]]]
       } else entry$expected[["equals-set"]]
-      score <- valid(setequal(expected, jsonlite::fromJSON(retrieval$serviceResponse)))
+      selected <- jsonlite::fromJSON(retrieval$serviceResponse)
+      score <- valid(if (is.null(entry$expected)) setequal(expected, selected)
+                     else identical(sort(unlist(expected)), sort(selected)))
       stopifnot(score == obs[["equals-set"]], score == obs[["expected-passages"]])
       score
     }, "")
@@ -26,6 +28,8 @@ validate_bound_operands <- function() {
               sum(scores == "fail") == retrieval$criterionCounts$fail,
               warnings == retrieval$warningsPerLoad[[match(name, retrieval$contracts)]])
   }
+
+  validate_set_equality(file.path(root, "bindings/set-equality.json"))
 
   mixed <- labels$mixed
   doc <- read_case(mixed$contract)
@@ -104,4 +108,34 @@ validate_bound_operands <- function() {
             setequal(jsonlite::fromJSON(failed[[1]]$expected), c("tickets", "hours")),
             identical(jsonlite::fromJSON(failed[[1]]$observed[[1]]$excerpt), "hours"))
   cat("ok    bound retrieval, sparse legacy scoring and assessment identity vectors\n")
+}
+
+validate_set_equality <- function(path) {
+  cases <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  # Keep the type of each JSON scalar, including null, when comparing occurrences.
+  scalar_key <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE, null = "null"))
+  for (case in cases$scoring) {
+    expected <- sort(vapply(case$expected, scalar_key, ""), method = "radix")
+    selected <- sort(vapply(case$selected, scalar_key, ""), method = "radix")
+    stopifnot(identical(setequal(expected, selected), case$bound),
+              identical(identical(expected, selected), case$literal),
+              identical(case$literal, case$legacy))
+  }
+  # Identity vectors contain arrays and scalar leaves only.
+  encode <- function(x) {
+    if (!is.list(x)) return(scalar_key(x))
+    paste0("[", paste(vapply(x, encode, ""), collapse = ", "), "]")
+  }
+  for (case in cases$identity) {
+    values <- sort(unlist(case$expected), method = "radix")
+    counted <- case$comparison == "multiset" ||
+      (case$comparison == "occurrences" && anyDuplicated(values) > 0L)
+    pairs <- lapply(if (counted) values else unique(values), function(x) list("string", x))
+    operand <- if (counted) list("multiset", pairs) else pairs
+    first <- list("correct", 0L, "contains", "raw", NULL, NULL, FALSE, NULL, "a")
+    second <- list("correct", 1L, case$operator, "ids", "$[*]", NULL, FALSE, NULL, operand)
+    preimage <- encode(list("mavai:assessment/1", list(list("question", list(first, second)))))
+    stopifnot(identical(operand, case$effectiveOperand),
+              identical(digest::digest(preimage, algo = "sha256", serialize = FALSE), case$digest))
+  }
 }
