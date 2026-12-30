@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.4] — unreleased
+
+Additive service and canonical response schemas for a single named decision-model choice. The format corpus includes System One request and response fixtures, exact decimal boundary cases and a four-ticket incumbent–candidate comparison.
+
 ## [0.17.3] — unreleased
 
 Additive format fixtures label mathematical equality for bound sets, multiset equality for literal and legacy checks, and baseline compatibility for duplicate-sensitive operators in mixed contracts. The nine existing identity digests are unchanged.
