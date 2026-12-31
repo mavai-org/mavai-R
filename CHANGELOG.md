@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.5] — unreleased
+
+Additive decision-comparison interchange schemas and offline fixtures cover predeclared model swaps, baseline eligibility, repeated occurrences, delivery failures and incomplete cost coverage. The existing baseline format and ordinary matching rules stay compatible.
+
 ## [0.17.4] — unreleased
 
 Additive service and canonical response schemas for a single named decision-model choice. The format corpus includes System One request and response fixtures, exact decimal boundary cases and a four-ticket incumbent–candidate comparison.

@@ -139,3 +139,11 @@ consumers ignore unknown fields, and a breaking change means a new version,
 never a mutation of this one.
 
 Verdict 1.13 widens the optional-check allowance to accept fractional percentages. The fractional-slack example preserves the authored spelling `012.50%`.
+
+### Decision-model comparisons
+
+The `decision-comparison/` directory contains two frozen measurements per task, the predeclared manifest, opt-in evidence for each side and the expected descriptive comparison. The schemas for these three JSON documents ship beside the existing baseline schema. Each manifest pins the exact incumbent baseline fingerprint, criterion, full shared identity and permitted provider/model/endpoint triples. Sidecars refer to verified baseline fingerprints. Reports identify the manifest and sidecars by SHA-256 of the file bytes.
+
+In `routing/`, each side has three correct observations out of four. Two are correct for both models and each model has one success the other lacks. The fourth candidate decision is a tie. In `repeated/`, two distinct corpus entries have identical text and different gold labels. Each is measured twice. The candidate abstains once and records a client deadline after two attempts. Its four observations consumed five provider attempts and 236 milliseconds, or 59 milliseconds per attempted occurrence. Usage and cost are available for three occurrences. Its total cost and cost per occurrence are unknown.
+
+The frozen labelled sources are synthetic public fixture data. Real producers keep their private corpus-to-identifier mapping separate from the manifest, sidecars and comparison. The outcome-only profile admits no raw ticket, model response or probabilities. An entirely absent sidecar can yield aggregate counts. A partially recorded sidecar refuses pairing. The JSON case list names edits to the frozen documents and the expected outcomes. Baseline edits in a variant represent newly sealed measurements. Array reversal changes presentation order only. Use `Rscript scripts/validate_interchange.R` in the source checkout to verify the records offline.

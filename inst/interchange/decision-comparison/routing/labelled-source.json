@@ -1,0 +1,22 @@
+[
+  {
+    "id": "input-1",
+    "input": "I was charged twice for one invoice.",
+    "gold": "billing"
+  },
+  {
+    "id": "input-2",
+    "input": "My export stops halfway through.",
+    "gold": "technical"
+  },
+  {
+    "id": "input-3",
+    "input": "I lost access after changing my phone.",
+    "gold": "account"
+  },
+  {
+    "id": "input-4",
+    "input": "My reset link opens an error page.",
+    "gold": "account"
+  }
+]

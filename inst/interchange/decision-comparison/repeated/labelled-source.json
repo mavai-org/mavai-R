@@ -1,0 +1,12 @@
+[
+  {
+    "id": "input-1",
+    "input": "I was charged twice for one invoice.",
+    "gold": "billing"
+  },
+  {
+    "id": "input-2",
+    "input": "I was charged twice for one invoice.",
+    "gold": "technical"
+  }
+]
