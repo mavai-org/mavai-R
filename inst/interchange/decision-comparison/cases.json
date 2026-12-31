@@ -1,0 +1,692 @@
+[
+  {
+    "id": "changed-gold",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/mavai:assessment/1",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.mavai:assessment/1"
+    }
+  },
+  {
+    "id": "question-label-meaning",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/questions",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.questions"
+    }
+  },
+  {
+    "id": "changed-deadline",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/deadline-ms",
+        "value": "99"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.deadline-ms"
+    }
+  },
+  {
+    "id": "changed-retry",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/retry",
+        "value": "{}"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.retry"
+    }
+  },
+  {
+    "id": "unapproved-provider",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/provider",
+        "value": "another"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.provider"
+    }
+  },
+  {
+    "id": "unapproved-endpoint",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/endpoint",
+        "value": "another"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.endpoint"
+    }
+  },
+  {
+    "id": "unapproved-model",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/model",
+        "value": "another"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.model"
+    }
+  },
+  {
+    "id": "extra-factor",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/extra",
+        "value": "true"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.extra"
+    }
+  },
+  {
+    "id": "missing-assessment",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/covariateProfile/mavai:assessment/1",
+        "remove": true
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.covariateProfile.mavai:assessment/1"
+    }
+  },
+  {
+    "id": "changed-incumbent-reference",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "manifest/incumbentBaseline",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incumbent-baseline-mismatch",
+      "field": "incumbentBaseline"
+    }
+  },
+  {
+    "id": "wrong-sidecar",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/baseline",
+        "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "evidence-baseline-mismatch",
+      "field": "candidate.baseline"
+    }
+  },
+  {
+    "id": "unresolved-model",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/resolvedRevision",
+        "value": null
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "unverified-revision",
+      "field": "candidate.resolvedRevision"
+    }
+  },
+  {
+    "id": "changed-sampling",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/design/policy/repetitions",
+        "value": 2
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "design-mismatch",
+      "field": "candidate.design.policy.repetitions"
+    }
+  },
+  {
+    "id": "changed-retry-design",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/design/policy/retry/attempts",
+        "value": 3
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "design-mismatch",
+      "field": "candidate.design.policy.retry.attempts"
+    }
+  },
+  {
+    "id": "changed-held-out-revision",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/design/corpusRevision",
+        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "design-mismatch",
+      "field": "candidate.design.corpusRevision"
+    }
+  },
+  {
+    "id": "changed-pacing",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/design/policy/pacingMs",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "design-mismatch",
+      "field": "candidate.design.policy.pacingMs"
+    }
+  },
+  {
+    "id": "duplicate-key",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/occurrence",
+        "value": "input-3"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "duplicate-occurrence",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "unknown-occurrence",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/occurrence",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incomplete-pairing",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "extra-repetition",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/repetition",
+        "value": 2
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incomplete-pairing",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "count-mismatch",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/1/outcome/passed",
+        "value": false
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "marginal-mismatch",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "too-many-attempts",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/1/attempts",
+        "value": 3
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "attempt-limit",
+      "field": "candidate.rows.attempts"
+    }
+  },
+  {
+    "id": "unattributed-price",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/pricing",
+        "value": null
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "missing-price-basis",
+      "field": "candidate.pricing"
+    }
+  },
+  {
+    "id": "missing-row",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0",
+        "remove": true
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incomplete-pairing",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "misclassified-timeout",
+    "cohort": "repeated",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/outcome/cause",
+        "value": "peer-timeout"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "delivery-mismatch",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "historical-counts",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "incumbentEvidence",
+        "value": null
+      }
+    ],
+    "expected": {
+      "status": "aggregate-only",
+      "reason": "occurrence-evidence-unavailable",
+      "incumbent": {
+        "attempted": 4,
+        "correct": 3
+      },
+      "candidate": {
+        "attempted": 4,
+        "correct": 3
+      }
+    }
+  },
+  {
+    "id": "lost-row-against-history",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "incumbentEvidence",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence/rows/0",
+        "remove": true
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incomplete-pairing",
+      "field": "candidate.rows"
+    }
+  },
+  {
+    "id": "permuted-corpus-and-rows",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/design/occurrences",
+        "reverse": true
+      },
+      {
+        "path": "candidateEvidence/rows",
+        "reverse": true
+      }
+    ],
+    "expected": {
+      "matchesFrozenReport": true
+    }
+  },
+  {
+    "id": "both-sides-unpriced",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/pricing",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence/rows/0/costMicrousd",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence/rows/1/costMicrousd",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence/rows/2/costMicrousd",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence/rows/3/costMicrousd",
+        "value": null
+      }
+    ],
+    "expected": {
+      "status": "paired-descriptive",
+      "candidate": {
+        "totalCostMicrousd": null,
+        "costCoverage": 0,
+        "pricing": null
+      }
+    }
+  },
+  {
+    "id": "forbid-input",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/input",
+        "value": "fixture"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "candidateEvidence"
+    }
+  },
+  {
+    "id": "forbid-providerBody",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/providerBody",
+        "value": "fixture"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "candidateEvidence"
+    }
+  },
+  {
+    "id": "forbid-probabilities",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/probabilities",
+        "value": "fixture"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "candidateEvidence"
+    }
+  },
+  {
+    "id": "forbid-apiKey",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/apiKey",
+        "value": "fixture"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "candidateEvidence"
+    }
+  },
+  {
+    "id": "forbid-ambiguous-manifest",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "manifest/design/occurrences/1",
+        "value": "input-1"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "manifest"
+    }
+  },
+  {
+    "id": "manifest-vs-baseline-policy",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "manifest/design/policy/deadlineMs",
+        "value": 999
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "policy-profile-mismatch",
+      "field": "identity.covariateProfile.deadline-ms"
+    }
+  },
+  {
+    "id": "incomplete-source-measurement",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/execution/terminationReason",
+        "value": "BUDGET_EXHAUSTED"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "incomplete-measurement",
+      "field": "candidate.execution"
+    }
+  },
+  {
+    "id": "criterion-missing",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "manifest/criterion",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "missing-criterion",
+      "field": "incumbent.criteria"
+    }
+  },
+  {
+    "id": "confidence-drift",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/confidenceLevel",
+        "value": 0.99
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "confidence-mismatch",
+      "field": "candidate.confidenceLevel"
+    }
+  },
+  {
+    "id": "both-historical",
+    "cohort": "repeated",
+    "changes": [
+      {
+        "path": "incumbentEvidence",
+        "value": null
+      },
+      {
+        "path": "candidateEvidence",
+        "value": null
+      }
+    ],
+    "expected": {
+      "status": "aggregate-only",
+      "reason": "occurrence-evidence-unavailable",
+      "incumbent": {
+        "attempted": 4,
+        "correct": 2
+      },
+      "candidate": {
+        "attempted": 4,
+        "correct": 2
+      }
+    }
+  },
+  {
+    "id": "known-zero-cost",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/0/costMicrousd",
+        "value": 0
+      },
+      {
+        "path": "candidateEvidence/rows/1/costMicrousd",
+        "value": 0
+      },
+      {
+        "path": "candidateEvidence/rows/2/costMicrousd",
+        "value": 0
+      },
+      {
+        "path": "candidateEvidence/rows/3/costMicrousd",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "status": "paired-descriptive",
+      "candidate": {
+        "costCoverage": 4,
+        "totalCostMicrousd": 0
+      }
+    }
+  },
+  {
+    "id": "same-inputs-other-service",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/serviceName",
+        "value": "other-router"
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "identity-mismatch",
+      "field": "candidate.serviceName"
+    }
+  },
+  {
+    "id": "extra-check-result-in-output",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateEvidence/rows/1/outcome/raw",
+        "value": "private"
+      }
+    ],
+    "expected": {
+      "schemaRefusal": "candidateEvidence"
+    }
+  },
+  {
+    "id": "inconsistent-observedPassRate",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/criteria/routes-correctly/observedPassRate",
+        "value": 0.25
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "baseline-counts",
+      "field": "candidate.criteria.observedPassRate"
+    }
+  },
+  {
+    "id": "inconsistent-failureDistribution",
+    "cohort": "routing",
+    "changes": [
+      {
+        "path": "candidateBaseline/criteria/routes-correctly/failureDistribution/0/count",
+        "value": 3
+      }
+    ],
+    "expected": {
+      "status": "refused",
+      "reason": "baseline-counts",
+      "field": "candidate.criteria.failureDistribution"
+    }
+  }
+]

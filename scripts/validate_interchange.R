@@ -206,4 +206,6 @@ if (failures > 0L) {
   cat(sprintf("\n%d interchange validation failure(s)\n", failures))
   quit(status = 1L)
 }
+source("scripts/validate_decision_comparison.R", local = TRUE)
+validate_decision_comparison()
 cat("\nall interchange schemas and worked examples valid\n")
