@@ -177,4 +177,6 @@ if (failures > 0L) {
 }
 source("scripts/validate_bound_operands.R", local = TRUE)
 validate_bound_operands()
+source("scripts/validate_decision_choice.R", local = TRUE)
+validate_decision_choice()
 cat("\nall format schemas compile and the corpus validates\n")
