@@ -38,6 +38,13 @@ jobs:
           git diff --stat inst/cases
           Rscript scripts/compare_fixtures.R
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install judge-binding validation dependencies
+        run: python3 -m pip install -r inst/interchange/judge-bindings/requirements.txt
+
       - name: Run the testthat suite
         run: Rscript -e 'testthat::test_local(reporter = "summary", stop_on_failure = TRUE)'
 
@@ -49,3 +56,9 @@ jobs:
 
       - name: Validate format schemas and conformance corpus
         run: Rscript scripts/validate_formats.R
+
+
+      - name: Replay the release-layout interchange ZIP
+        run: |
+          sh scripts/package_interchange.sh "$RUNNER_TEMP/interchange-ci.zip"
+          python3 scripts/check_interchange_archive.py "$RUNNER_TEMP/interchange-ci.zip"

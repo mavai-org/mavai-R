@@ -163,11 +163,11 @@ if (requireNamespace("digest", quietly = TRUE)) {
 # Globs in the packaging line (verdict-*.xsd) are expanded, so adding a
 # revision covered by an existing pattern needs no workflow change, while
 # adding a format does.
-workflow_path <- ".github/workflows/release.yml"
+workflow_path <- "scripts/package_interchange.sh"
 if (file.exists(workflow_path)) {
   workflow <- readLines(workflow_path, warn = FALSE)
-  packaging <- grep("interchange-.*\\.zip", workflow, value = TRUE)
-  tokens <- unlist(strsplit(paste(packaging, collapse = " "), "[[:space:]]+"))
+  packaging <- grep("cd schema && zip", workflow, fixed = TRUE, value = TRUE)
+  tokens <- unlist(strsplit(gsub("[)]", "", paste(packaging, collapse = " ")), "[[:space:]]+"))
   named <- tokens[grepl("\\.(schema\\.json|xsd)$", tokens)]
   packaged <- unique(basename(unlist(lapply(
     named, function(token) Sys.glob(file.path("schema", token))
@@ -199,7 +199,7 @@ if (file.exists(workflow_path)) {
     ))
   }
 } else {
-  cat("note  no release workflow here; bundle-completeness check skipped\n")
+  cat("note  no interchange packaging script here; bundle-completeness check skipped\n")
 }
 
 if (failures > 0L) {
@@ -208,4 +208,8 @@ if (failures > 0L) {
 }
 source("scripts/validate_decision_comparison.R", local = TRUE)
 validate_decision_comparison()
+for (script in c("replay.py", "check_invariants.py")) {
+  status <- system2("python3", c("-E", "-B", file.path("scripts/judge_bindings", script)))
+  stopifnot(status == 0L)
+}
 cat("\nall interchange schemas and worked examples valid\n")

@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.7] — unreleased
+
+Add the separate `mavai-baseline-2` interchange schema and check-to-judge binding corpus alongside v1. The new envelope requires a versioned binding record for empirical reuse, including an explicit empty site list for a proven unjudged measurement. The interchange ZIP carries the executable selection and invariant checks, their fixtures and offline replay instructions. Existing v1 records and statistical fixture suites retain their formats.
+
 ## [0.17.6] — unreleased
 
 Additive System One judge profile, bounded choice evidence, qualification inputs and offline identity and scoring cases. Ordinary decision services and language-model judgements retain their existing wire formats.
