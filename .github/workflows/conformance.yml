@@ -58,6 +58,9 @@ jobs:
         run: Rscript scripts/validate_formats.R
 
 
+      - name: Install the verdict XSD validator
+        run: sudo apt-get install -y libxml2-utils
+
       - name: Replay the release-layout interchange ZIP
         run: |
           sh scripts/package_interchange.sh "$RUNNER_TEMP/interchange-ci.zip"

@@ -32,6 +32,8 @@ with tempfile.TemporaryDirectory() as scratch:
             if member not in members or zipped.read(member) != source.read_bytes():
                 raise ValueError(f"Missing or stale ZIP member: {member}")
         zipped.extractall(extracted)
+    subprocess.run([sys.executable, "-I", "-B", extracted / "scripts/check_service_delivery.py"],
+                   cwd=tmp, check=True)
     for script in ("replay.py", "check_invariants.py"):
         # -I also drops the script directory. Supply only the extracted oracle for local imports.
         entry = extracted / "scripts/judge_bindings" / script

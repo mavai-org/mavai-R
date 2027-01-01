@@ -55,6 +55,9 @@ jobs:
       - name: Package interchange schemas with worked examples
         run: sh scripts/package_interchange.sh "interchange-${{ steps.version.outputs.tag }}.zip"
 
+      - name: Install the verdict XSD validator
+        run: sudo apt-get install -y libxml2-utils
+
       - name: Replay the release asset from an isolated extraction
         run: python3 scripts/check_interchange_archive.py "interchange-${{ steps.version.outputs.tag }}.zip"
 
