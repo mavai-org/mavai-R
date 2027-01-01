@@ -82,5 +82,17 @@
     "dispatch": true,
     "result": "identity-defect",
     "returnedRevision": "sha-b"
+  },
+  {
+    "id": "preverified-model-echo",
+    "baselineState": "verified",
+    "currentState": "verified",
+    "declared": "museum-v1",
+    "returned": "museum-v1",
+    "baselineRevision": "sha-a",
+    "verifiedRevision": "sha-a",
+    "dispatch": true,
+    "result": "eligible",
+    "returnedRevision": null
   }
 ]

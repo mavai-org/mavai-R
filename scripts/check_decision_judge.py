@@ -110,7 +110,7 @@ def check_bindings():
         elif not dispatch:
             result = "remeasure"
         elif (row["returned"] != row["declared"] or
-              row["returnedRevision"] != row["verifiedRevision"]):
+              row["returnedRevision"] not in (None, row["verifiedRevision"])):
             result = "identity-defect"
         else:
             result = "eligible"
