@@ -1,0 +1,27 @@
+<verdict-record xmlns="http://mavai.org/verdict/1.0" version="1.15" methodology-version="1.7.0" timestamp="2027-01-01T10:05:00+00:00" generator="worked-example">
+  <identity use-case-id="museum-hours" />
+  <execution planned-samples="10" samples-executed="10" successes="8" failures="2" elapsed-ms="100" intent="VERIFICATION" confidence="0.95" />
+  <covariates aligned="true" />
+  <provenance origin="POLICY" />
+  <termination reason="COMPLETED" />
+  <cost total-time-ms="100" total-tokens="0" avg-time-per-sample-ms="10" avg-tokens-per-sample="0">
+    <tokens caller="museum-desk" kind="service" model="unnamed" unsplit="0"/>
+    <tokens caller="reference-checker" kind="judge" model="museum-v1" input="220" output="10"/>
+  </cost>
+  <per-criterion>
+    <criterion id="agrees" verdict="FAIL" mode="observational" pass="8" fail="1" undecided="1" inconclusive="0" total="10">
+      <judge name="reference-checker" fingerprint="de48a6171b20" passed="8" failed="1" cannot-judge="1" undelivered="0" skipped="0">
+        <choice-check check-index="0" total="10">
+          <count cause="pass" trials="8"/>
+          <count cause="fail" trials="1"/>
+          <count cause="tie" trials="1"/>
+          <example trial="1" input-index="0"><selected label="pass" probability="0.6"/></example>
+          <example trial="2" input-index="1"><selected label="fail" probability="0.8"/></example>
+          <example trial="3" input-index="0"><undecided>tie</undecided></example>
+        </choice-check>
+      </judge>
+    </criterion>
+    <composite value="FAIL" mode="enforced" />
+  </per-criterion>
+  <verdict value="FAIL" />
+</verdict-record>

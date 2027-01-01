@@ -68,3 +68,5 @@ In `corpus/decision-choice/routing.json` each side has the exact System One requ
 In `normalisation.json`, parse each raw JSON string before collapsing duplicate keys or converting numeric tokens to binary floats. Compare decimal values exactly, allowing an absolute error of 0.000001 only in the total. Each case specifies either the canonical JSON or the reason for invalid delivery. The explicit abstention fixture represents a provider signal at the adapter boundary. The documented System One choice response has no explicit refusal field. A missing answer is an invalid delivery.
 
 From the repository root, run `Rscript scripts/validate_formats.R` with the usual R dependencies and Python 3. The validator replays the checked-in data locally.
+
+The [decision judge profile and cases](corpus/decision-judge/README.md) cover role-specific admission, qualification, exact choices and empirical reuse.
