@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded judged observation",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome",
+        "reasoning"
+      ],
+      "properties": {
+        "kind": {
+          "const": "language-model"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "undecided"
+          ]
+        },
+        "reasoning": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome",
+        "cause",
+        "label",
+        "probability"
+      ],
+      "properties": {
+        "kind": {
+          "const": "choice"
+        },
+        "outcome": {
+          "const": "pass"
+        },
+        "cause": {
+          "const": "selected"
+        },
+        "label": {
+          "const": "pass"
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome",
+        "cause",
+        "label",
+        "probability"
+      ],
+      "properties": {
+        "kind": {
+          "const": "choice"
+        },
+        "outcome": {
+          "const": "fail"
+        },
+        "cause": {
+          "const": "selected"
+        },
+        "label": {
+          "const": "fail"
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome",
+        "cause",
+        "label",
+        "probability"
+      ],
+      "properties": {
+        "kind": {
+          "const": "choice"
+        },
+        "outcome": {
+          "const": "undecided"
+        },
+        "cause": {
+          "const": "selected"
+        },
+        "label": {
+          "const": "cannot-judge"
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome",
+        "cause"
+      ],
+      "properties": {
+        "kind": {
+          "const": "choice"
+        },
+        "outcome": {
+          "const": "undecided"
+        },
+        "cause": {
+          "enum": [
+            "tie",
+            "abstained",
+            "unusable-response",
+            "unreachable",
+            "client-deadline",
+            "peer-timeout",
+            "server-error",
+            "rate-limited"
+          ]
+        }
+      }
+    }
+  ]
+}

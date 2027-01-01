@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.6] — unreleased
+
+Additive System One judge profile, bounded choice evidence, qualification inputs and offline identity and scoring cases. Ordinary decision services and language-model judgements retain their existing wire formats.
+
 ## [0.17.5] — unreleased
 
 Additive decision-comparison interchange schemas and offline fixtures cover predeclared model swaps, baseline eligibility, repeated occurrences, delivery failures and incomplete cost coverage. The existing baseline format and ordinary matching rules stay compatible.
