@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.17.8] — unreleased
+
+Add verdict XML 1.16 and its offline population checks. Each criterion records the final service delivery failures by cause. An empty service-delivery element states zero. This additive release preserves historical schemas and the existing verdict namespace.
+
 ## [0.17.7] — unreleased
 
 Add the separate `mavai-baseline-2` interchange schema and check-to-judge binding corpus alongside v1. The new envelope requires a versioned binding record for empirical reuse, including an explicit empty site list for a proven unjudged measurement. The interchange ZIP carries the executable selection and invariant checks, their fixtures and offline replay instructions. Existing v1 records and statistical fixture suites retain their formats.
