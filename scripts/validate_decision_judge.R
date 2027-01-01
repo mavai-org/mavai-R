@@ -10,6 +10,11 @@ validate_decision_judge <- function() {
   contract <- validator(file.path(formats, "mavai-contract-1.schema.json"))
   services <- validator(file.path(formats, "mavai-services-1.schema.json"))
   evidence <- validator("schema/mavai-decision-judge-evidence-1.schema.json")
+  for (key in c("services", "contract", "qualification")) {
+    path <- file.path("inst/formats/corpus/valid", paste0("museum-choice-", key, ".yaml"))
+    actual <- jsonlite::fromJSON(read_yaml_as_json(path), simplifyVector = FALSE)
+    stopifnot(identical(actual, read(paste0(key, ".json"))))
+  }
   declarations <- read("services.json")
   museum <- read("contract.json")
   stopifnot(services(compact(declarations)), contract(compact(museum)),
