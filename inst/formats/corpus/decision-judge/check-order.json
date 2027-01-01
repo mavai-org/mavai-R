@@ -54,20 +54,20 @@
         "checks": [
           {
             "judge": "reference-checker",
-            "source": "legacy-input",
-            "outcome": "undecided",
+            "source": "criterion",
+            "outcome": "pass",
             "optional": false
           },
           {
             "judge": "reference-checker",
-            "source": "criterion",
-            "outcome": "pass",
+            "source": "legacy-input",
+            "outcome": "undecided",
             "optional": false
           }
         ],
         "outcomes": [
-          "undecided",
-          "pass"
+          "pass",
+          "undecided"
         ],
         "calls": [
           "reference-checker",
