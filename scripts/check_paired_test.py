@@ -1,5 +1,6 @@
 """Validate portable paired TEST summaries in the source tree or extracted asset."""
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -43,7 +44,17 @@ for record in examples.values():
 if source:
     cases = json.loads((root / "inst/cases/paired_mcnemar.json").read_text())["cases"]
     for case in cases:
-        assert examples[case["name"]]["summary"] == case["expected"]
+        actual = examples[case["name"]]["summary"]
+        expected = case["expected"]
+        assert actual.keys() == expected.keys(), case["name"]
+        for key, value in expected.items():
+            # CI regenerates the oracle on its own platform before this check.
+            if key in {"estimate", "lower", "upper", "p_value", "log_p_value"} and value is not None:
+                assert actual[key] is not None and math.isclose(
+                    actual[key], value, rel_tol=1e-12, abs_tol=1e-15
+                ), (case["name"], key, actual[key], value)
+            else:
+                assert actual[key] == value, (case["name"], key, actual[key], value)
 for name, overrides in [
     ("worked", {"testOutcome": "FAIL"}),
     ("unresolved_joint", {"reason": None}),
