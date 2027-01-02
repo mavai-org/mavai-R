@@ -290,6 +290,11 @@ for (pp in c(0.50, 0.90, 0.95, 0.99)) chk("12.2.2", sprintf("rank p%g of 200", 1
 chk("12.4.3", "confidence-bound breach in the worked example", sprintf("%.1f%% in the §12.4.5 example",
     100 * latency_breach_probability(935, legacy_order_statistic_rank(935, 0.95, 0.05)$rank, 192, 0.95)))
 
+paired_example <- generate_paired_mcnemar_cases()$cases[[1]]$expected
+chk("3.7.5", "paired exact tail", sprintf("%.14f", paired_example$p_value))
+chk("3.7.5", "projected paired difference interval",
+    sprintf("+%.3f to +%.3f percentage points", 100*paired_example$lower, 100*paired_example$upper))
+
 # --- report --------------------------------------------------------------------------
 squash <- function(x) gsub(" +", " ", x)  # tables pad their cells
 doc_squashed <- squash(doc)

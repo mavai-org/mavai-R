@@ -117,6 +117,7 @@
     "decisionRuleId": {
       "type": "string",
       "enum": [
+        "paired/exact-mcnemar",
         "regression/fisher",
         "compliance/exact-binomial",
         "latency/precedence",
@@ -124,7 +125,7 @@
         "compliance/smoke-exact-binomial",
         "latency/smoke-compliance-exact-binomial"
       ],
-      "description": "A versioned decision rule: the four of methodology 1.5.0, and the two SMOKE rules of methodology 1.7.0 (1.7.1 states that their criteria enter neither Type-I envelope)."
+      "description": "A versioned decision rule: the four of methodology 1.5.0, and the two SMOKE rules of methodology 1.7.0 (1.7.1 states that their criteria enter neither Type-I envelope), and the paired comparison of methodology 2.0.0."
     },
     "decisionRuleVersion": {
       "type": "object",

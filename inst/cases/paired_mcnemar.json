@@ -1,0 +1,960 @@
+{
+  "suite": "paired_mcnemar",
+  "methodologyVersion": "2.0.0",
+  "fixtureSchemaVersion": 2,
+  "decisionRules": [
+    {
+      "id": "paired/exact-mcnemar",
+      "version": 1
+    }
+  ],
+  "description": "One prespecified binary criterion on fixed-horizon iid pairs.",
+  "method": "Companion 2.0.0 section 3.7, central exact McNemar and projected simultaneous Clopper-Pearson; log_p_value is natural log.",
+  "tolerance": 1e-12,
+  "cases": [
+    {
+      "name": "worked",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 943
+          },
+          {
+            "reference": "pass",
+            "candidate": "fail",
+            "count": 10
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 36
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 11
+          }
+        ],
+        "planned": 1000,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 1000,
+        "attempted": 1000,
+        "eligible": 1000,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 943,
+        "b": 10,
+        "c": 36,
+        "d": 11,
+        "discordant": 46,
+        "reference_pass": 953,
+        "candidate_pass": 979,
+        "status": "complete",
+        "estimate": 0.026,
+        "lower": 0.00748800191596451,
+        "upper": 0.0507160680650229,
+        "p_value": 0.000156417208529547,
+        "log_p_value": -8.76298370694451,
+        "verdict": "IMPROVED"
+      }
+    },
+    {
+      "name": "swapped",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 943
+          },
+          {
+            "reference": "pass",
+            "candidate": "fail",
+            "count": 36
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 10
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 11
+          }
+        ],
+        "planned": 1000,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 1000,
+        "attempted": 1000,
+        "eligible": 1000,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 943,
+        "b": 36,
+        "c": 10,
+        "d": 11,
+        "discordant": 46,
+        "reference_pass": 979,
+        "candidate_pass": 953,
+        "status": "complete",
+        "estimate": -0.026,
+        "lower": -0.0507160680650229,
+        "upper": -0.00748800191596451,
+        "p_value": 0.000156417208529547,
+        "log_p_value": -8.76298370694451,
+        "verdict": "DEGRADED"
+      }
+    },
+    {
+      "name": "same_margins_five",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 7
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 8
+          }
+        ],
+        "planned": 20,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 20,
+        "attempted": 20,
+        "eligible": 20,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 7,
+        "b": 0,
+        "c": 5,
+        "d": 8,
+        "discordant": 5,
+        "reference_pass": 7,
+        "candidate_pass": 12,
+        "status": "complete",
+        "estimate": 0.25,
+        "lower": -0.0875115765538096,
+        "upper": 0.522623187915208,
+        "p_value": 0.0625,
+        "log_p_value": -2.77258872223978,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "same_margins_fifteen",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 2
+          },
+          {
+            "reference": "pass",
+            "candidate": "fail",
+            "count": 5
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 10
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 3
+          }
+        ],
+        "planned": 20,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 20,
+        "attempted": 20,
+        "eligible": 20,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 2,
+        "b": 5,
+        "c": 10,
+        "d": 3,
+        "discordant": 15,
+        "reference_pass": 7,
+        "candidate_pass": 12,
+        "status": "complete",
+        "estimate": 0.25,
+        "lower": -0.277804512337215,
+        "upper": 0.742619275665925,
+        "p_value": 0.3017578125,
+        "log_p_value": -1.19813052870171,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "equality",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 7
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 8
+          }
+        ],
+        "planned": 20,
+        "endpoint": "end_to_end",
+        "alpha": 0.0625
+      },
+      "expected": {
+        "planned": 20,
+        "attempted": 20,
+        "eligible": 20,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 7,
+        "b": 0,
+        "c": 5,
+        "d": 8,
+        "discordant": 5,
+        "reference_pass": 7,
+        "candidate_pass": 12,
+        "status": "complete",
+        "estimate": 0.25,
+        "lower": -0.066384841301816,
+        "upper": 0.512824489562483,
+        "p_value": 0.0625,
+        "log_p_value": -2.77258872223978,
+        "verdict": "IMPROVED"
+      }
+    },
+    {
+      "name": "just_below",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 7
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 8
+          }
+        ],
+        "planned": 20,
+        "endpoint": "end_to_end",
+        "alpha": 0.0624999999990905
+      },
+      "expected": {
+        "planned": 20,
+        "attempted": 20,
+        "eligible": 20,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 7,
+        "b": 0,
+        "c": 5,
+        "d": 8,
+        "discordant": 5,
+        "reference_pass": 7,
+        "candidate_pass": 12,
+        "status": "complete",
+        "estimate": 0.25,
+        "lower": -0.0663848413031994,
+        "upper": 0.512824489563133,
+        "p_value": 0.0625,
+        "log_p_value": -2.77258872223978,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "ci_crosses_zero",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 6
+          }
+        ],
+        "planned": 6,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 6,
+        "attempted": 6,
+        "eligible": 6,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 6,
+        "d": 0,
+        "discordant": 6,
+        "reference_pass": 0,
+        "candidate_pass": 6,
+        "status": "complete",
+        "estimate": 1,
+        "lower": -0.0365075160010039,
+        "upper": 1,
+        "p_value": 0.03125,
+        "log_p_value": -3.46573590279973,
+        "verdict": "IMPROVED"
+      }
+    },
+    {
+      "name": "balanced",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "fail",
+            "count": 8
+          },
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 8
+          }
+        ],
+        "planned": 16,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 16,
+        "attempted": 16,
+        "eligible": 16,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 8,
+        "c": 8,
+        "d": 0,
+        "discordant": 16,
+        "reference_pass": 8,
+        "candidate_pass": 8,
+        "status": "complete",
+        "estimate": 0,
+        "lower": -0.560940353888217,
+        "upper": 0.560940353888217,
+        "p_value": 1,
+        "log_p_value": 0,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "no_discordance",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 10
+          },
+          {
+            "reference": "fail",
+            "candidate": "fail",
+            "count": 10
+          }
+        ],
+        "planned": 20,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 20,
+        "attempted": 20,
+        "eligible": 20,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 10,
+        "b": 0,
+        "c": 0,
+        "d": 10,
+        "discordant": 0,
+        "reference_pass": 10,
+        "candidate_pass": 10,
+        "status": "complete",
+        "estimate": 0,
+        "lower": -0.196759679704625,
+        "upper": 0.196759679704625,
+        "p_value": 1,
+        "log_p_value": 0,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "empty",
+      "inputs": {
+        "groups": [],
+        "planned": 0,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 0,
+        "attempted": 0,
+        "eligible": 0,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 0,
+        "candidate_pass": 0,
+        "status": "empty",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    },
+    {
+      "name": "extreme_tail",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 2000
+          }
+        ],
+        "planned": 2000,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 2000,
+        "attempted": 2000,
+        "eligible": 2000,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 2000,
+        "d": 0,
+        "discordant": 2000,
+        "reference_pass": 0,
+        "candidate_pass": 2000,
+        "status": "complete",
+        "estimate": 1,
+        "lower": 0.993443735670364,
+        "upper": 1,
+        "p_value": null,
+        "log_p_value": -1385.60121393933,
+        "verdict": "IMPROVED"
+      }
+    },
+    {
+      "name": "tiny_alpha",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "fail",
+            "candidate": "pass",
+            "count": 1000
+          }
+        ],
+        "planned": 1000,
+        "endpoint": "end_to_end",
+        "alpha": 1e-200
+      },
+      "expected": {
+        "planned": 1000,
+        "attempted": 1000,
+        "eligible": 1000,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 1000,
+        "d": 0,
+        "discordant": 1000,
+        "reference_pass": 0,
+        "candidate_pass": 1000,
+        "status": "complete",
+        "estimate": 1,
+        "lower": 0.163926565844512,
+        "upper": 1,
+        "p_value": 1.86652723700646e-301,
+        "log_p_value": -692.454033379385,
+        "verdict": "IMPROVED"
+      }
+    },
+    {
+      "name": "end_to_end",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "pass",
+            "candidate": "non_delivery",
+            "count": 2
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "fail",
+            "count": 1
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "non_delivery",
+            "count": 3
+          }
+        ],
+        "planned": 11,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 11,
+        "attempted": 11,
+        "eligible": 11,
+        "only_a_delivered": 2,
+        "only_b_delivered": 1,
+        "neither_delivered": 3,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 5,
+        "b": 2,
+        "c": 0,
+        "d": 4,
+        "discordant": 2,
+        "reference_pass": 7,
+        "candidate_pass": 5,
+        "status": "complete",
+        "estimate": -0.181818181818182,
+        "lower": -0.559800318949685,
+        "upper": 0.434625162249929,
+        "p_value": 0.5,
+        "log_p_value": -0.693147180559945,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "joint_delivery",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "pass",
+            "candidate": "non_delivery",
+            "count": 2
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "fail",
+            "count": 1
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "non_delivery",
+            "count": 3
+          }
+        ],
+        "planned": 11,
+        "endpoint": "joint_correctness",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 11,
+        "attempted": 11,
+        "eligible": 5,
+        "only_a_delivered": 2,
+        "only_b_delivered": 1,
+        "neither_delivered": 3,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 5,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 5,
+        "candidate_pass": 5,
+        "status": "complete",
+        "estimate": 0,
+        "lower": -0.583723396299063,
+        "upper": 0.583723396299063,
+        "p_value": 1,
+        "log_p_value": 0,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "no_joint_delivery",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "non_delivery",
+            "candidate": "pass",
+            "count": 4
+          }
+        ],
+        "planned": 4,
+        "endpoint": "joint_correctness",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 4,
+        "attempted": 4,
+        "eligible": 0,
+        "only_a_delivered": 0,
+        "only_b_delivered": 4,
+        "neither_delivered": 0,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 0,
+        "candidate_pass": 0,
+        "status": "empty",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    },
+    {
+      "name": "unresolved_joint",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "pass",
+            "candidate": "non_delivery",
+            "count": 2
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "fail",
+            "count": 1
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "non_delivery",
+            "count": 3
+          },
+          {
+            "reference": "pass",
+            "candidate": "unassessable",
+            "count": 1
+          }
+        ],
+        "planned": 12,
+        "endpoint": "joint_correctness",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 12,
+        "attempted": 12,
+        "eligible": 6,
+        "only_a_delivered": 2,
+        "only_b_delivered": 1,
+        "neither_delivered": 3,
+        "unknown_eligibility": 0,
+        "unresolved": 1,
+        "a": 5,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 5,
+        "candidate_pass": 5,
+        "status": "unresolved",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    },
+    {
+      "name": "availability",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "pass",
+            "candidate": "non_delivery",
+            "count": 2
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "fail",
+            "count": 1
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "non_delivery",
+            "count": 3
+          },
+          {
+            "reference": "pass",
+            "candidate": "unassessable",
+            "count": 1
+          }
+        ],
+        "planned": 12,
+        "endpoint": "availability",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 12,
+        "attempted": 12,
+        "eligible": 12,
+        "only_a_delivered": 2,
+        "only_b_delivered": 1,
+        "neither_delivered": 3,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 6,
+        "b": 2,
+        "c": 1,
+        "d": 3,
+        "discordant": 3,
+        "reference_pass": 8,
+        "candidate_pass": 7,
+        "status": "complete",
+        "estimate": -0.0833333333333333,
+        "lower": -0.605587438179627,
+        "upper": 0.530062726267241,
+        "p_value": 1,
+        "log_p_value": 0,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "missing",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "missing",
+            "count": 2
+          }
+        ],
+        "planned": 2,
+        "endpoint": "joint_correctness",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 2,
+        "attempted": 2,
+        "eligible": 0,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 2,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 0,
+        "candidate_pass": 0,
+        "status": "unresolved",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    },
+    {
+      "name": "partial_arm",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "non_delivery",
+            "candidate": "unattempted",
+            "count": 1
+          }
+        ],
+        "planned": 1,
+        "endpoint": "joint_correctness",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 1,
+        "attempted": 1,
+        "eligible": 0,
+        "only_a_delivered": 0,
+        "only_b_delivered": 0,
+        "neither_delivered": 0,
+        "unknown_eligibility": 1,
+        "unresolved": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "discordant": 0,
+        "reference_pass": 0,
+        "candidate_pass": 0,
+        "status": "incomplete",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    },
+    {
+      "name": "partial",
+      "inputs": {
+        "groups": [
+          {
+            "reference": "pass",
+            "candidate": "pass",
+            "count": 5
+          },
+          {
+            "reference": "pass",
+            "candidate": "non_delivery",
+            "count": 2
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "fail",
+            "count": 1
+          },
+          {
+            "reference": "non_delivery",
+            "candidate": "non_delivery",
+            "count": 3
+          }
+        ],
+        "planned": 12,
+        "endpoint": "end_to_end",
+        "alpha": 0.05
+      },
+      "expected": {
+        "planned": 12,
+        "attempted": 11,
+        "eligible": 11,
+        "only_a_delivered": 2,
+        "only_b_delivered": 1,
+        "neither_delivered": 3,
+        "unknown_eligibility": 0,
+        "unresolved": 0,
+        "a": 5,
+        "b": 2,
+        "c": 0,
+        "d": 4,
+        "discordant": 2,
+        "reference_pass": 7,
+        "candidate_pass": 5,
+        "status": "incomplete",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "p_value": null,
+        "log_p_value": null,
+        "verdict": null
+      }
+    }
+  ]
+}

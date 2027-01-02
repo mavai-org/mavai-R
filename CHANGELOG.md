@@ -5,6 +5,12 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.18.0] — unreleased
+
+**Breaking fixture metadata change.** Companion 2.0.0 introduces the paired sampling model in §3.7. The manifest and every suite now declare methodology version 2.0.0. Update the consumer’s supported methodology and rule inventory when moving its fixture pin. The 19 existing suites retain their inputs, expected results and tolerances. Their content hashes change with the version stamp. Fixture schema version 2 and the mandatory suite roster are unchanged.
+
+The feature-scoped paired_mcnemar suite covers the two-sided exact McNemar decision for one prespecified criterion and projected simultaneous Clopper–Pearson bounds for the paired difference. Its 20 cases include eligibility, incomplete sampling, exact significance boundaries, extreme tails and arm reversal. The package version is 0.18.0.
+
 ## [0.17.8] — unreleased
 
 Add verdict XML 1.16 and its offline population checks. Each criterion records the final service delivery failures by cause. An empty service-delivery element states zero. This additive release preserves historical schemas and the existing verdict namespace.

@@ -47,7 +47,7 @@ TIER_RATIONALE <- paste0(
   "the regression rule against a declared tolerance, with its refusals), latency_percentile ",
   "(the nearest-rank primitive), latency_percentile_minimums and latency_compliance_decision ",
   "(explicit latency requirements enforced under latency/compliance-exact-binomial) remain ",
-  "published and optional: ",
+  "published and optional, as does paired_mcnemar for methodology 2.0.0: ",
   "a framework that implements the feature must consume the suite. ",
   "criterion_verdict_inferential, criterion_verdict_observational, composite_verdict, ",
   "judged_criterion_verdict (the ruled rules applied to two counts where a judge leaves trials ",
@@ -75,6 +75,7 @@ INFORMATIONAL_FIELDS <- list(
 # The decision rules each suite's expectations depend on (none for the
 # descriptive and structural suites).
 SUITE_DECISION_RULES <- list(
+  paired_mcnemar = "paired/exact-mcnemar",
   threshold_derivation = "regression/fisher",
   regression_decision = "regression/fisher",
   risk_driven_sizing = "regression/fisher",

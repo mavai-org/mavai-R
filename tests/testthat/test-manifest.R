@@ -16,6 +16,7 @@ suites_for_test <- function() {
     criterion_verdict_inferential = generate_criterion_verdict_inferential_cases(),
     composite_verdict = generate_composite_verdict_cases(),
     judged_criterion_verdict = generate_judged_criterion_verdict_cases(),
+    paired_mcnemar = generate_paired_mcnemar_cases(),
     baseline_object = generate_baseline_object_cases(),
     multi_criteria_scenario_consult_advice = generate_multi_criteria_scenario_cases()
   )
@@ -38,18 +39,18 @@ test_that("the manifest reflects the suites exactly", {
 test_that("the manifest and every suite carry the methodology and fixture-schema versions", {
   suites <- suites_for_test()
   manifest <- generate_manifest(suites, "0.0.0-test")
-  expect_identical(manifest$methodologyVersion, "1.7.1")
+  expect_identical(manifest$methodologyVersion, "2.0.0")
   expect_identical(manifest$fixtureSchemaVersion, 2L)
   expect_identical(manifest$manifestVersion, 2L)
   expect_setequal(manifest$configurationErrors,
                   c("TEST_LARGER_THAN_BASELINE", "COMPLIANCE_INFEASIBLE"))
   expect_setequal(vapply(manifest$decisionRules, `[[`, character(1), "id"),
-                  c("regression/fisher", "compliance/exact-binomial", "latency/precedence",
-                      "latency/compliance-exact-binomial", "compliance/smoke-exact-binomial",
-                      "latency/smoke-compliance-exact-binomial"))
+                  c("paired/exact-mcnemar", "regression/fisher", "compliance/exact-binomial", "latency/precedence",
+                    "latency/compliance-exact-binomial", "compliance/smoke-exact-binomial",
+                    "latency/smoke-compliance-exact-binomial"))
   for (s in suites) {
     expect_identical(names(s)[1:4], c("suite", "methodologyVersion", "fixtureSchemaVersion", "decisionRules"))
-    expect_identical(s$methodologyVersion, "1.7.1")
+    expect_identical(s$methodologyVersion, manifest$methodologyVersion)
   }
 })
 

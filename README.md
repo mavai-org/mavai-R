@@ -27,21 +27,16 @@ independently. No need to trust a Java or Rust implementation.
 
 ## What's covered
 
-The reference data implements Statistical Companion 1.6.0 (the decision
-rules of 1.5.0, with every assertion enforced by default) over two quality
-dimensions of the mavai methodology: **pass-rate
-analysis** (binomial) and **latency analysis** (non-parametric, empirical
-percentile based). For the full statistical treatment, see the
+The reference data implements Statistical Companion 2.0.0 for pass-rate, paired binary and latency analysis. For the full statistical treatment, see the
 [Statistical Companion](docs/STATISTICAL-COMPANION.md). For the contract
 model that these computations serve, see
 [Distributional Contracts](docs/DISTRIBUTIONAL-CONTRACTS.md).
 
-Four versioned decision rules decide every verdict, and each fixture file
-names the rules it depends on (`decisionRules`) and the methodology version
-it implements (`methodologyVersion`):
+The manifest and every suite declare the same methodology version. Each suite names the applicable rules from the seven versioned procedures:
 
 | Rule | Decides | Binding artefact |
 |---|---|---|
+| `paired/exact-mcnemar` v1 | Two live configurations on paired binary outcomes | two-sided directional verdict and projected simultaneous Clopper–Pearson bounds |
 | `regression/fisher` v1 | Empirical regression against a baseline (one-sided Fisher exact test) | integer cutoff c; PASS iff K_t >= c |
 | `compliance/exact-binomial` v1 | Normative compliance with a given requirement (exact one-sided binomial test) | k_min; PASS iff K >= k_min |
 | `latency/precedence` v1 | Latency regression (precedence rank of the baseline latencies) | rank, or `saturated` (INCONCLUSIVE) |
@@ -61,6 +56,7 @@ the `v0.10.13` release assets.
 
 | Suite | File | Covers |
 |---|---|---|
+| Paired comparison | `inst/cases/paired_mcnemar.json` | Fixed-horizon exact McNemar decisions, eligibility and paired difference intervals |
 | Wilson CI | `inst/cases/wilson_ci.json` | Two-sided Wilson score intervals (descriptive) |
 | Wilson lower | `inst/cases/wilson_lower.json` | One-sided Wilson score lower bound (descriptive) |
 | Threshold derivation | `inst/cases/threshold_derivation.json` | The regression cutoff c or the configuration error, and the implied alpha of a declared cutoff |
@@ -122,7 +118,7 @@ Each suite file contains:
 ```json
 {
   "suite": "wilson_ci",
-  "methodologyVersion": "1.6.0",
+  "methodologyVersion": "2.0.0",
   "fixtureSchemaVersion": 2,
   "decisionRules": [],
   "description": "Wilson score confidence intervals (two-sided)",

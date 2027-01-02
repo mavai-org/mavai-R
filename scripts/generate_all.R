@@ -39,6 +39,7 @@ suites <- list(
     generate_criterion_verdict_inferential_cases(),
   composite_verdict = generate_composite_verdict_cases(),
   judged_criterion_verdict = generate_judged_criterion_verdict_cases(),
+  paired_mcnemar = generate_paired_mcnemar_cases(),
   baseline_object = generate_baseline_object_cases(),
   multi_criteria_scenario_consult_advice =
     generate_multi_criteria_scenario_cases()

@@ -1,6 +1,6 @@
 {
   "suite": "criterion_verdict_observational",
-  "methodologyVersion": "1.7.1",
+  "methodologyVersion": "2.0.0",
   "fixtureSchemaVersion": 2,
   "decisionRules": [],
   "description": "Per-observational-criterion verdict cases per the statistical companion §1.4.5 (observational verdict rule) and §1.4.5a (the denominator). The denominator n_c is the number of trials; a trial that produced no testable value is a FAIL. r_obs is the §1.5.2 diagnostic. The verdict is deterministic on (n_c, K_c): PASS if K_c == n_c and n_c > 0; FAIL if K_c < n_c; INCONCLUSIVE if n_c == 0. Observational criteria carry no Wilson construction and no alpha.",

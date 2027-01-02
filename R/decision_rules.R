@@ -1,8 +1,10 @@
-#' The Statistical Companion decision rules (methodology 1.7.1).
+#' The Statistical Companion decision rules (methodology 2.0.0).
 #'
-#' Six verdict-producing procedures, each with a versioned identifier
+#' Seven verdict-producing procedures, each with a versioned identifier
 #' that travels in every fixture it governs:
 #'
+#'   - `paired/exact-mcnemar` v1 — the two-sided exact comparison of one
+#'     prespecified criterion over paired binary outcomes (companion §3.7).
 #'   - `regression/fisher` v1 — empirical regression: the one-sided
 #'     Fisher exact test, expressed as an integer cutoff c on the test's
 #'     success count (companion §3.4).
@@ -32,7 +34,7 @@
 #' functions (`phyper`, `dbinom`/`pbinom`, `qbeta`, `lchoose`/`lbeta`);
 #' nothing is simulated.
 
-METHODOLOGY_VERSION <- "1.7.1"
+METHODOLOGY_VERSION <- "2.0.0"
 
 # Version of the fixture file shape (cases.schema.json and the manifest).
 # 1 was the unversioned shape up to fixtures 0.10.13; 2 adds
@@ -40,6 +42,7 @@ METHODOLOGY_VERSION <- "1.7.1"
 FIXTURE_SCHEMA_VERSION <- 2L
 
 DECISION_RULES <- list(
+  "paired/exact-mcnemar" = list(id = "paired/exact-mcnemar", version = 1L),
   "regression/fisher" = list(id = "regression/fisher", version = 1L),
   "compliance/exact-binomial" = list(id = "compliance/exact-binomial", version = 1L),
   "latency/precedence" = list(id = "latency/precedence", version = 1L),

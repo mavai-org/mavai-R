@@ -2,7 +2,7 @@
 title: "Statistical Companion Document"
 subtitle: "Formal Statistical Foundations for the Mavai® Methodology"
 author: |
-  Version 1.7.2 · last updated 2026-11-17\
+  Version 2.0.0 · last updated 2027-01-02\
   Copyright © 2026, Michael Franz Mannion BSc (Hons) MBA\
   Mavai® is a registered trademark of Michael Mannion in Switzerland (No. 856092).
 ---
@@ -34,6 +34,7 @@ author: |
 | 21 | **2026-11** | **Architectural commitments placed in *Distributional Contracts*** §9.2; §1.4.5, §1.4.5b and §1.4.8 aligned with *Clause Forms*. No verdict changes. |
 | 22 | **2026-11** | **A categorical clause can sit on any contract.** A guardrail is a separate pattern. No verdict changes. |
 | 23 | **2026-11** | **The guardrail's two error rates.** §1.4.5b states the intersection–union property. No verdict changes. |
+| 24 | **2027-01** | **2.0.0 introduces paired configuration comparisons.** §3.7 adds a new sampling model and the two-sided exact McNemar test for one prespecified criterion. Projected simultaneous Clopper–Pearson bounds give a conservative confidence interval for the paired difference in pass probabilities. Existing independent-sample rules are unchanged. |
 
 Milestones 11, 16 and 17 withdraw earlier claims.
 
@@ -1280,6 +1281,115 @@ To demonstrate $p > p_{\mathrm{req}}$ at $\alpha = 0.05$ with power 0.80 when th
 | 0.999              | 0.9995 (midway)          | not settled within 20,000 |
 
 **Key insight**: Higher requirements and smaller margins require dramatically more samples. This is why the confidence-first approach needs an alternative — `minDetectableEffect` or a declared alternative rate: without one, the question "how many samples to demonstrate 99.9%?" has no unique answer. A finite size exists at many alternatives, a true rate of 1 among them; the alternative decides which.
+
+---
+
+### 3.7 Comparing configurations on paired inputs
+
+When two configurations are assessed on the same inputs, a difficult input may cause both to fail and an easy one may allow both to pass. The two outcomes for each input are therefore paired and may be dependent. How much evidence does the observed difference in pass rates provide against the hypothesis that the configurations have equal pass probabilities?
+
+The exact McNemar test answers this question by examining the **discordant pairs** — the inputs on which one configuration passes and the other fails. Under the sampling model below, equal pass probabilities imply that either configuration is equally likely to win a disagreement.
+
+#### 3.7.1 Why the disagreements matter
+
+Suppose B passes 12 of 20 inputs and A passes 7. B might preserve all seven successes and add five. It might instead lose five of A's successes and gain ten elsewhere. Both comparisons yield the same improvement of 25 percentage points. The first has five improvements in five disagreements. The second has ten in fifteen. Under the two-sided rule below, their respective p-values are 0.0625 and approximately 0.3018. The marginal totals cannot recover this distinction.
+
+The independent-sample Fisher rule of §3.4 conditions on the pooled number of successes. In a paired comparison, the unit of independent sampling is the **pair**, and the relevant conditioning variable is the number of disagreements. Equal sample sizes alone establish no pairing.
+
+| Reference A | B passes | B fails |
+|---|---:|---:|
+| A passes | $a$ | $b$ (regressions) |
+| A fails | $c$ (improvements) | $d$ |
+
+Write $N=a+b+c+d$ and $D=b+c$. The concordant pairs contribute equally to the two success counts. Only the discordant pairs tell us which configuration won more often. All $N$ analysed pairs contribute to the scale of the effect.
+
+#### 3.7.2 Sampling model and exact decision
+
+Before sampling, designate one confirmatory criterion and specify the reference A, candidate B, sampling plan, outcome policy and significance level. Other criteria are descriptive. The error guarantee below applies to this single prespecified comparison. Simultaneous confirmatory claims would require a prespecified multiplicity adjustment and corresponding power analysis. If earlier observations informed the choice of B, use an independent sample for the comparison.
+
+A sufficient design draws independent, identically distributed pairs from a declared population. Each pair consists of one outcome for A and one for B on the same input occurrence, assessed by the same rule. Repeated observations of the same input require an unambiguous pairing and separate justification of independence across pairs. Control order effects, for example by randomising which configuration is assessed first within each pair, and prevent carryover.
+
+Let $\pi_b$ and $\pi_c$ be the probabilities of a regression and an improvement. The difference in marginal pass probabilities is $\Delta=p_B-p_A=\pi_c-\pi_b$. Test $H_0:\Delta=0$ against $H_1:\Delta\ne0$. When discordance is possible, its conditional probability of favouring B is $\pi_c/(\pi_b+\pi_c)$. Under the null this equals one half. Conditioning on the number of discordances removes their unknown frequency. Thus the number of improvements under the null satisfies
+
+$$
+X\mid D \sim \operatorname{Binomial}(D,1/2).
+$$
+
+This reduction needs a sampling design that justifies the conditional law. Equality of average pass rates on a fixed list of heterogeneous prompts alone does not imply it. Reusing prompts, clustering inputs or sharing transient outages across pairs can invalidate the model. Stationarity and randomised arm order alone do not resolve those dependencies. Without a justified design, report descriptive results only.
+
+For a nonempty sample, the exact two-sided p-value is twice the probability of the smaller discordant count or fewer under the null, capped at one.
+
+$$
+p_{\mathrm{two}}=\min\left(1,\;2\Pr\{X\le\min(b,c)\mid D\}\right).
+$$
+
+At a fixed horizon and a prespecified $0<\alpha<1$, each conditional rejection probability under the null is at most $\alpha$. Averaging over $D$ preserves that bound. Discreteness can make the test conservative. Do not apply the nominal threshold repeatedly while collecting pairs.
+
+| Condition | Verdict for B relative to A |
+|---|---|
+| $p_{\mathrm{two}}\le\alpha$ and $c>b$ | IMPROVED |
+| $p_{\mathrm{two}}\le\alpha$ and $b>c$ | DEGRADED |
+| $p_{\mathrm{two}}>\alpha$ | INCONCLUSIVE |
+
+For $N>0$ and $D=0$, set $p_{\mathrm{two}}=1$. For $N=0$ there is no estimate, p-value or verdict. The fixed-horizon decision requires completion of the planned sampling design and unambiguous pairing of the observations. Reversing A and B preserves the p-value, reverses the sign of the effect and interchanges IMPROVED and DEGRADED.
+
+INCONCLUSIVE establishes neither equivalence nor absence of a practically important change. Equivalence requires a prespecified margin and its own procedure. This two-sided decision also differs from a prespecified one-sided superiority test, which uses $\Pr(X\ge c\mid D)$ and cannot declare degradation. Choosing the favourable tail after seeing the data would invalidate the stated error bound.
+
+#### 3.7.3 Outcome policy and reporting
+
+Fix the number of input pairs to sample before observing outcomes. Plan for both the frequency of discordance and the balance of wins among discordances under the alternative. A target difference alone does not determine power. Do not extend sampling to obtain a desired number of disagreements or delivered responses.
+
+The binary endpoint determines how a recorded service non-response enters the comparison.
+
+| Question | Treatment |
+|---|---|
+| End-to-end success | A non-response fails that arm. Retain the pair. |
+| Availability | A response passes and a non-response fails, independently of response quality. |
+| Correctness given that both responded | Include every pair with two delivered responses. Exclude a pair only for recorded non-delivery by one or both configurations. |
+
+Conditioning on joint response changes the population to which the conclusion applies. If the configurations differ most on inputs for which one fails to respond, the conditional analysis may conceal that difference. This restricted population requires explicit justification under §1.4.5a. The full denominator continues to apply to ordinary criteria.
+
+For conditional correctness, $N$ is the number of jointly delivered pairs. Under independent, identically distributed sampling and a common eligibility rule applied separately to each pair, the analysis conditions on this realised count. An unassessable response in a jointly delivered pair leaves the comparison unresolved. Withhold inference for that criterion rather than excluding the pair. The same response still counts as delivered for availability.
+
+A missing observation, an unattempted invocation or an assessment defect does not establish non-delivery. If any eligible pair lacks a binary outcome under the declared policy, or the planned sampling is incomplete, report the reason and withhold the estimate, interval, p-value and verdict. This differs from INCONCLUSIVE, which requires a valid test.
+
+Report planned, attempted and eligible pair counts, including how many pairs had only A, only B or neither configuration deliver a response. Identify unresolved observations separately. For a completed comparison with $N>0$, report both marginal success counts, all four cells, $D$, the rule, $\alpha$, the p-value and the verdict. Estimate the difference in pass probabilities on the absolute scale by
+
+$$
+\widehat{\Delta}=\frac{a+c}{N}-\frac{a+b}{N}=\frac{c-b}{N}.
+$$
+
+#### 3.7.4 Confidence interval for the paired difference
+
+Let $r=\pi_b+\pi_c$ be the probability of discordance and, for $r>0$, let $q=\pi_c/r$ be the probability that a discordance favours B. Then $\Delta=r(2q-1)$. An interval for $q$ alone misses the uncertainty in how often the configurations disagree.
+
+For $N>0$, report a conservative $100(1-\alpha)\%$ confidence interval for $\Delta$ using **projected simultaneous Clopper–Pearson bounds**. Allocate half the error budget to each component.
+
+1. From $D$ discordances in $N$ pairs, obtain the central Clopper–Pearson interval $[r_L,r_U]$ at confidence level $1-\alpha/2$.
+2. Conditional on $D>0$, obtain $[q_L,q_U]$ at the same level from $c$ improvements in $D$ discordances. For $D=0$ use $[0,1]$ for this component.
+3. Evaluate $r(2q-1)$ at the four corners of $[r_L,r_U]\times[q_L,q_U]$. The smallest and largest values are the closed interval endpoints. The function is linear in each argument with the other fixed, so these extrema cover the whole rectangle.
+
+Each central interval allocates $\alpha/4$ to each tail. For $k$ successes in $n>0$ trials, write $Q_p(u,v)$ for the $p$ quantile of a beta distribution with parameters $u,v$. The lower bound is $Q_{\alpha/4}(k,n-k+1)$ for $k>0$ and zero otherwise. The upper bound is $Q_{1-\alpha/4}(k+1,n-k)$ for $k<n$ and one otherwise.
+
+Under the paired model, $D$ is binomial with parameters $N,r$. The probability of missing $r$ is at most $\alpha/2$. For $r>0$, the probability of missing $q$ conditional on each possible $D$ is at most $\alpha/2$, so the same bound holds after averaging over $D$. By the union bound, both components are covered simultaneously with probability at least $1-\alpha$. This proof requires no independence between the two estimated intervals. If $r=0$, then $\Delta=0$ and $D=0$ almost surely.
+
+When $D=0$, the projected interval is $[-r_U,r_U]$ with $r_U=1-(\alpha/4)^{1/N}$. Observing no disagreements leaves uncertainty about their population frequency. Swapping A and B maps an interval $[L,U]$ to $[-U,-L]$.
+
+**The unrounded exact McNemar p-value determines the verdict.** The conservative interval can contain zero even when the test rejects equality. For example, six improvements in six pairs give $p_{\mathrm{two}}=0.03125$ and a 95% interval of approximately $[-0.03651,1]$. At $\alpha=0.05$ the verdict is IMPROVED.
+
+#### 3.7.5 Worked example
+
+For 1,000 pairs let $(a,b,c,d)=(943,10,36,11)$. A passes 953 times and B passes 979 times. Of the 46 discordances, 36 favour B and 10 favour A.
+
+$$
+p_{\mathrm{two}}=2\sum_{j=0}^{10}\binom{46}{j}2^{-46}
+\approx 0.00015641720853,\qquad
+\widehat{\Delta}=\frac{36-10}{1000}=0.026.
+$$
+
+At $\alpha=0.05$ the verdict is **IMPROVED**. The observed increase is 2.6 percentage points. Projecting the two central 97.5% Clopper–Pearson intervals for 46 discordances in 1,000 pairs and 36 improvements in 46 discordances gives a conservative 95% interval of **+0.749 to +5.072 percentage points**. The imbalance of 36 wins to 10 losses provides the evidence against equality. The 26 net wins over all 1,000 inputs measure the size of the improvement.
+
+See also Michael P. Fay, [Exact McNemar’s Test and Matching Confidence Intervals](https://cran.r-project.org/web/packages/exact2x2/vignettes/exactMcNemar.pdf).
 
 ---
 
