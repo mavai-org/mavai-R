@@ -1,0 +1,444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runId",
+    "methodologyVersion",
+    "rule",
+    "reference",
+    "candidate",
+    "primaryCriterion",
+    "endpoint",
+    "alpha",
+    "samplingProvenance",
+    "summary",
+    "reason",
+    "testOutcome",
+    "improvementAsserted"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mavai-paired-test-1"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methodologyVersion": {
+      "const": "2.0.0"
+    },
+    "rule": {
+      "const": "paired/exact-mcnemar/v1"
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primaryCriterion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "endpoint": {
+      "enum": [
+        "joint_correctness",
+        "availability",
+        "end_to_end"
+      ]
+    },
+    "alpha": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "samplingProvenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "planned",
+        "attempted",
+        "eligible",
+        "only_a_delivered",
+        "only_b_delivered",
+        "neither_delivered",
+        "unknown_eligibility",
+        "unresolved",
+        "a",
+        "b",
+        "c",
+        "d",
+        "discordant",
+        "reference_pass",
+        "candidate_pass",
+        "status",
+        "estimate",
+        "lower",
+        "upper",
+        "p_value",
+        "log_p_value",
+        "verdict"
+      ],
+      "properties": {
+        "planned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "only_a_delivered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "only_b_delivered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neither_delivered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_eligibility": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "c": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "discordant": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "unresolved",
+            "empty",
+            "incomplete",
+            "descriptive"
+          ]
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "log_p_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "IMPROVED",
+            "DEGRADED",
+            "INCONCLUSIVE",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "estimate": {
+            "type": "number"
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          },
+          "log_p_value": {
+            "type": "number"
+          },
+          "verdict": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "estimate": {
+            "type": "null"
+          },
+          "lower": {
+            "type": "null"
+          },
+          "upper": {
+            "type": "null"
+          },
+          "p_value": {
+            "type": "null"
+          },
+          "log_p_value": {
+            "type": "null"
+          },
+          "verdict": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "testOutcome": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        null
+      ]
+    },
+    "improvementAsserted": {
+      "type": "boolean"
+    },
+    "secondaryCounts": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "unresolved",
+          "unknown_eligibility"
+        ],
+        "properties": {
+          "a": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "b": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "c": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unresolved": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknown_eligibility": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "verdict": {
+                "const": "IMPROVED"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "enum": [
+              "PASS",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "verdict": {
+                "const": "DEGRADED"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "enum": [
+              "FAIL",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "verdict": {
+                "const": "INCONCLUSIVE"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "enum": [
+              "INCONCLUSIVE",
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "verdict": {
+                "const": null
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "type": "null"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "improvementAsserted": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "improvementAsserted": {
+            "const": true
+          },
+          "summary": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "testOutcome": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

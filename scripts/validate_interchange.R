@@ -206,6 +206,7 @@ if (failures > 0L) {
   cat(sprintf("\n%d interchange validation failure(s)\n", failures))
   quit(status = 1L)
 }
+stopifnot(system2("python3", c("-B", "scripts/check_paired_test.py")) == 0L)
 source("scripts/validate_decision_comparison.R", local = TRUE)
 validate_decision_comparison()
 for (script in c("replay.py", "check_invariants.py")) {

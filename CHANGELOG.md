@@ -5,6 +5,10 @@ Versions follow the fixture-versioning rules declared in `CLAUDE.md`:
 **minor** bumps on 0.x mark breaking changes to fixture content or shape;
 **patch** bumps mark additive changes.
 
+## [0.18.1] — unreleased
+
+Adds the optional mavai-paired-test-1 attachment, its 20 examples and offline semantic checker to the interchange archive. Companion 2.0.0 and existing conformance suites retain their published content.
+
 ## [0.18.0] — unreleased
 
 **Breaking fixture metadata change.** Companion 2.0.0 introduces the paired sampling model in §3.7. The manifest and every suite now declare methodology version 2.0.0. Update the consumer’s supported methodology and rule inventory when moving its fixture pin. The 19 existing suites retain their inputs, expected results and tolerances. Their content hashes change with the version stamp. Fixture schema version 2 and the mandatory suite roster are unchanged.
